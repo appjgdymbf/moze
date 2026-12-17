@@ -51338,7 +51338,7 @@ void main() {
       }
       return true;
     }
-    const N = 12e4;
+    const N = opts.blades || 12e4;
     const hf = [0, 0.24, 0.48, 0.72, 0.92, 1], wf = [1, 0.94, 0.82, 0.69, 0.44, 0.08];
     const pos = new Float32Array(N * 12 * 3), col = new Float32Array(N * 12 * 3), aPhase = new Float32Array(N * 12), aSway = new Float32Array(N * 12), aHeight = new Float32Array(N * 12);
     const idx = new Uint32Array(N * 8 * 3);
@@ -51466,7 +51466,7 @@ void main() {
       t.colorSpace = SRGBColorSpace;
       return t;
     }
-    const FN = 900;
+    const FN = opts.flowers || 900;
     const fp = new Float32Array(FN * 3), fc = new Float32Array(FN * 3);
     let fn = 0;
     const frng = rngf(3341);
@@ -52745,7 +52745,25 @@ void main() {
         evening: { file: "assets/hdri/evening.hdr", rot: 2.15, az: -Math.PI / 2 + 0.14, el: 0.17, bg: 0.3, env: 0.4, sunInt: 3.9, sunColor: 16759168, fog: 9147302, fogD: 13e-4 },
         dusk: { file: "assets/hdri/dusk.hdr", rot: 1.95, az: -Math.PI / 2 + 0.12, el: 0.33, bg: 0.5, env: 0.42, sunInt: 3.6, sunColor: 16761742, fog: 9674927, fogD: 13e-4 }
       };
-      var ENVKEY = typeof location !== "undefined" && new URLSearchParams(location.search).get("hdr") || "rain";
+      var QS = new URLSearchParams(location.search);
+      var FORCE_LOW = QS.get("quality") === "low" || QS.has("lite");
+      var AUTO_LOW = !QS.get("quality") && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4);
+      var SOFT_GL = (() => {
+        try {
+          const c = document.createElement("canvas");
+          const g = c.getContext("webgl2");
+          if (!g) return false;
+          const e = g.getExtension("WEBGL_debug_renderer_info");
+          const r = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : "";
+          const l = g.getExtension("WEBGL_lose_context");
+          if (l) l.loseContext();
+          return /swiftshader|llvmpipe|software|basic render/i.test(String(r));
+        } catch (e) {
+          return false;
+        }
+      })();
+      var LITE = FORCE_LOW || AUTO_LOW || SOFT_GL;
+      var ENVKEY = QS.get("hdr") || "rain";
       var ENVC = ENVS[ENVKEY] || ENVS.belfast;
       var sunDir = new Vector3(Math.cos(ENVC.el) * Math.cos(ENVC.az), Math.sin(ENVC.el), Math.cos(ENVC.el) * Math.sin(ENVC.az));
       var HDR_ROT = ENVC.rot;
@@ -52779,13 +52797,15 @@ void main() {
       }
       async function init() {
         const canvas = $("gl");
-        const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", stencil: false });
-        renderer.setPixelRatio(Math.min(1.75, Math.max(1.25, window.devicePixelRatio || 1)));
+        const renderer = new WebGLRenderer({ canvas, antialias: !SOFT_GL, powerPreference: "high-performance", stencil: false });
+        renderer.shadowMap.enabled = !SOFT_GL;
+        const startPR = SOFT_GL ? 0.62 : LITE ? 0.9 : Math.min(1.75, Math.max(1.25, window.devicePixelRatio || 1));
+        renderer.setPixelRatio(startPR);
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.outputColorSpace = SRGBColorSpace;
         renderer.toneMapping = ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1;
-        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.enabled = !SOFT_GL;
         renderer.shadowMap.type = PCFShadowMap;
         S.renderer = renderer;
         const scene = new Scene();
@@ -52819,8 +52839,8 @@ void main() {
         sun.position.copy(sunTarget).addScaledVector(sunDir, 95);
         sun.target.position.copy(sunTarget);
         scene.add(sun, sun.target);
-        sun.castShadow = true;
-        sun.shadow.mapSize.set(3072, 3072);
+        sun.castShadow = !SOFT_GL;
+        sun.shadow.mapSize.set(SOFT_GL ? 1024 : LITE ? 1536 : 3072, SOFT_GL ? 1024 : LITE ? 1536 : 3072);
         sun.shadow.camera.left = -40;
         sun.shadow.camera.right = 40;
         sun.shadow.camera.top = 36;
@@ -52851,7 +52871,7 @@ void main() {
         const wn = await new TextureLoader().loadAsync("assets/textures/waternormals.jpg");
         wn.wrapS = wn.wrapT = RepeatWrapping;
         wn.anisotropy = 8;
-        const water = new Water(new PlaneGeometry(2600, 2600), { textureWidth: 1024, textureHeight: 1024, waterNormals: wn, sunDirection: sunDir.clone(), sunColor: 16765090, waterColor: 797234, distortionScale: 0.46, alpha: 1, fog: true });
+        const water = new Water(new PlaneGeometry(2600, 2600), { textureWidth: SOFT_GL ? 256 : LITE ? 512 : 1024, textureHeight: SOFT_GL ? 256 : LITE ? 512 : 1024, waterNormals: wn, sunDirection: sunDir.clone(), sunColor: 16765090, waterColor: 797234, distortionScale: 0.46, alpha: 1, fog: true });
         water.rotation.x = -Math.PI / 2;
         water.position.set(0, 0, -90);
         water.material.uniforms.size.value = 0.52;
@@ -52927,11 +52947,18 @@ void main() {
         for (const c of S.arch.colliders) S.colliders.push(c);
         S.bridge = await buildSteelBridge(scene, terrainH, shoreZ, pathZ);
         S.wet = await buildWetWeather(scene, terrainH);
-        S.meadow = buildMeadow(scene, terrainH, shoreZ, { cx: 0.72, cz: 9.65, pathZ, exclude: S.colliders.map((c) => [c[0], c[1], c[2] + 0.22]).concat(S.bridge.exclude) });
+        S.meadow = buildMeadow(scene, terrainH, shoreZ, { cx: 0.72, cz: 9.65, pathZ, blades: SOFT_GL ? 16e3 : LITE ? 48e3 : 12e4, flowers: SOFT_GL ? 100 : LITE ? 420 : 900, exclude: S.colliders.map((c) => [c[0], c[1], c[2] + 0.22]).concat(S.bridge.exclude) });
         setLoad(0.85, "\u6B63\u5728\u6536\u62E2\u66AE\u8272\u2026");
         buildDust(scene);
         buildAtmosphere(scene);
         S.post = createPost(renderer, scene, camera);
+        if (SOFT_GL) {
+          S.post.bloom.strength = 0.055;
+          S.post.bloom.radius = 0.32;
+        } else if (LITE) {
+          S.post.bloom.strength = 0.12;
+          S.post.bloom.radius = 0.36;
+        }
         S.post.setSize(window.innerWidth, window.innerHeight);
         S.sword = createSword(camera, scene);
         camera.layers.enable(1);
@@ -52945,6 +52972,7 @@ void main() {
         } catch (e) {
         }
         S.bugs = [];
+        S.q = { lite: LITE, forced: FORCE_LOW, auto: AUTO_LOW, soft: SOFT_GL, startPR };
         initInput();
         window.addEventListener("resize", onResize);
         window.__moze = { S, G, THREE: three_module_exports, startBattle, doSlash, doParry, doDash, doUlt, addMeter, canStand, surfaceY, requestLock, terrainH, shoreZ, updateCamera, updateMovement, aimBug, info, debugBugs: () => S.bugs.map((d) => ({ k: d.kind, st: d.state, stT: +d.stateT.toFixed(2), tf: +(d.telegraphFor || 0).toFixed(2), hp: d.hp, par: d.parried })) };
@@ -52978,6 +53006,12 @@ void main() {
         $("loading").classList.add("hidden");
         $("hud").classList.add("on");
         S.ready = true;
+        if (SOFT_GL) {
+          const w = document.createElement("div");
+          w.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:60;max-width:min(520px,90vw);padding:9px 14px;border-radius:10px;background:rgba(10,15,19,.85);border:1px solid rgba(240,201,135,.4);color:#f0dfc2;font:12px/1.7 "Microsoft YaHei",sans-serif;letter-spacing:.03em';
+          w.textContent = "\u68C0\u6D4B\u5230\u5F53\u524D\u4E3A\u8F6F\u4EF6\u6E32\u67D3\uFF08\u672A\u4F7F\u7528\u663E\u5361\u52A0\u901F\uFF09\uFF0C\u5DF2\u81EA\u52A8\u5207\u6362\u517C\u5BB9\u753B\u8D28\uFF1B\u5982\u753B\u9762\u4ECD\u8F83\u6162\uFF0C\u8BF7\u5728\u6D4F\u89C8\u5668\u8BBE\u7F6E\u4E2D\u5F00\u542F\u300C\u786C\u4EF6\u52A0\u901F\u300D\u540E\u5237\u65B0\u3002";
+          document.body.appendChild(w);
+        }
         renderer.setAnimationLoop(loop);
       }
       function prepModel(root, key) {
@@ -54190,6 +54224,7 @@ void main() {
           if (!p.cur) {
             p.cur = S.renderer.getPixelRatio();
             p.max = p.cur;
+            p.min = S.q.soft ? 0.42 : S.q.lite ? 0.62 : 0.8;
           }
           p.acc += realDt;
           p.n++;
@@ -54277,7 +54312,10 @@ void main() {
         console.error("INIT ERROR", e);
         window.__initError = String(e && (e.stack || e.message || e));
         const st = document.querySelector(".ld-status");
-        if (st) st.textContent = "\u521D\u59CB\u5316\u5931\u8D25\uFF1A" + (e && (e.message || e));
+        if (st) {
+          st.innerHTML = '\u52A0\u8F7D\u6CA1\u6709\u5B8C\u6210\u3002\u8BF7\u5237\u65B0\u9875\u9762\u91CD\u8BD5\uFF1B\u82E5\u4ECD\u65E0\u6CD5\u8FDB\u5165\uFF0C\u8BF7\u4F7F\u7528\u6700\u65B0\u684C\u9762\u7248 Chrome / Edge\uFF0C\u5E76\u5728\u8BBE\u7F6E\u4E2D\u5F00\u542F\u300C\u786C\u4EF6\u52A0\u901F\u300D\u3002<br><a href="./" style="color:#ffd3a2">\u91CD\u65B0\u52A0\u8F7D</a>\u3000\xB7\u3000<a href="https://github.com/appjgdymbf/moze/releases/latest" style="color:#ffd3a2">\u4E0B\u8F7D\u79BB\u7EBF\u7248</a>';
+          st.style.lineHeight = "2";
+        }
       });
     }
   });
