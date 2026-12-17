@@ -20,4 +20,16 @@
   <div id='waveMsg'></div>
   <div id='lockMsg'>点击画面 · 继续</div>
 </div>
-<script>if(location.protocol==='file:'){document.getElementById('loading').innerHTML="<div class='ld-k'>MOZE // A LAKE STUDY</div><div class='ld-t'>墨泽</div><div class='ld-s'>请通过本地服务器打开</div><div style='max-width:620px;margin-top:26px;font:400 13px/2.1 \"Noto Sans SC\",sans-serif;letter-spacing:.08em;color:rgba(244,234,217,.78)'>现在是 file:// 本地页面，浏览器会拦截贴图与模型读取。<br>请关闭本页，双击文件夹里的 <b style='color:#ffd3a2'>PLAY.cmd</b>；或访问 <b style='color:#ffd3a2'>http://127.0.0.1:8793/</b>。<br>不要直接双击 index.html。</div>";}else{var s=document.createElement('script');s.src='main.js';document.body.appendChild(s);}</script></body></html>
+<script>
+(function(){
+  var ld=document.getElementById('loading');
+  var fileMsg="<div class='ld-k'>MOZE // A LAKE STUDY</div><div class='ld-t'>墨泽</div><div class='ld-s'>请通过本地服务器打开</div><div style='max-width:620px;margin-top:26px;font:400 13px/2.1 \"Noto Sans SC\",sans-serif;letter-spacing:.08em;color:rgba(244,234,217,.78)'>现在是 file:// 本地页面，浏览器会拦截贴图与模型读取。<br>请关闭本页，双击文件夹里的 <b style='color:#ffd3a2'>PLAY.cmd</b>；或访问 <b style='color:#ffd3a2'>http://127.0.0.1:8793/</b>。<br>不要直接双击 index.html。</div>";
+  function fail(title,txt){ ld.classList.remove('hidden'); ld.innerHTML="<div class='ld-k'>MOZE // A LAKE STUDY</div><div class='ld-t'>墨泽</div><div class='ld-s'>"+title+"</div><div style='max-width:660px;margin-top:24px;font:400 14px/2.05 \"Noto Sans SC\",\"Microsoft YaHei\",sans-serif;letter-spacing:.04em;color:rgba(244,234,217,.8);text-align:left'>"+txt+"<div style='margin-top:22px;display:flex;gap:20px;flex-wrap:wrap'><a href='./' style='color:#ffd3a2'>↻ 刷新重试</a><a href='https://github.com/appjgdymbf/moze/releases/latest' style='color:#ffd3a2'>↓ 下载离线包</a><a href='https://github.com/appjgdymbf/moze' style='color:#ffd3a2'>返回项目主页</a></div></div>"; }
+  window.__mozeShowProblem=fail;
+  if(location.protocol==='file:'){ ld.innerHTML=fileMsg; return; }
+  var ok=false; try{ var c=document.createElement('canvas'); var gl=c.getContext('webgl2'); ok=!!gl; if(gl){ var ext=gl.getExtension('WEBGL_lose_context'); if(ext) ext.loseContext(); } }catch(e){ ok=false; }
+  if(!ok){ fail('此浏览器没有可用的 WebGL2','《墨泽》是实时 3D 画面，需要支持 WebGL2 的桌面浏览器（最新版 Chrome、Edge 或 Firefox），并在浏览器设置里开启「使用图形加速 / 硬件加速」。手机与平板可以浏览项目主页，游戏本身以键盘鼠标操作为主。'); return; }
+  var s=document.createElement('script'); s.src='main.js'; s.onerror=function(){ fail('脚本没能载入','网络似乎中断了。请检查网络后刷新重试；也可以下载离线包在本地运行。'); }; document.body.appendChild(s);
+  setTimeout(function(){ if(window.__initError||(window.__moze&&window.__moze.S&&window.__moze.S.ready)) return; var st=document.querySelector('.ld-status'); if(st){ st.innerHTML='还在加载… 首次进入需要读取约 95 MB 的场景素材并进行预热。若长时间没有进展，请刷新页面，或换用桌面版 Chrome / Edge。'; st.style.lineHeight='2'; } },45000);
+})();
+</script></body></html>
