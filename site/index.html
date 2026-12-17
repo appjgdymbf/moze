@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨泽 MOZE — 雨后初晴的湖畔弯刀动作光影样片</title>
+<meta name="description" content="墨泽 MOZE：Three.js / WebGL2 手写的东方水墨 × 硬核废土动作光影样片。雨后初晴、积水映景、彩墨刀扇、可走钢铁栈桥、曲瓦听湖亭。可在线试玩。">
+<meta name="theme-color" content="#0b1014">
+<meta property="og:title" content="墨泽 MOZE — 雨后初晴 · 彩墨刀扇">
+<meta property="og:description" content="雨落湖山，刀起成扇。Three.js / WebGL2 手写的东方水墨 × 硬核废土动作光影样片。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="shots/04_sabre_fan.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c8492f'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='38' font-weight='700' fill='%23f6ead8'%3E%E5%A2%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#0a0f13;--ink2:#10171d;--ink3:#162028;--paper:#efe7d8;--muted:#9fadaf;--faint:#6f7e81;--gold:#d9a65e;--gold2:#f0c987;--cyan:#7ad6dc;--seal:#c8492f;--line:rgba(239,231,216,.12);--line2:rgba(239,231,216,.2);--serif:"Iowan Old Style","Palatino Linotype","Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;--wrap:min(1220px,calc(100vw - 48px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}body::before{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--gold);color:#1a1208}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.wrap{width:var(--wrap);margin:0 auto}.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#1a1208;padding:8px 14px;border-radius:6px;z-index:200}.skip:focus{left:12px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:68px;display:flex;align-items:center;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}.nav.scrolled{background:rgba(9,14,18,.84);backdrop-filter:blur(16px);border-bottom-color:var(--line)}.nav-inner{width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;letter-spacing:.12em;white-space:nowrap}.seal{width:30px;height:30px;border-radius:6px;background:var(--seal);color:#f7ead9;display:grid;place-items:center;font-size:18px;font-weight:700;letter-spacing:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.brand small{font-family:var(--sans);font-size:10px;letter-spacing:.32em;color:var(--muted);margin-left:2px;font-weight:500}.nav-links{display:flex;gap:24px;margin-left:auto;font-size:13.5px;letter-spacing:.06em;color:#c6cfcf}.nav-links a{position:relative;padding:6px 0}.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .25s}.nav-links a:hover::after{width:100%}.nav-actions{display:flex;align-items:center;gap:12px;margin-left:8px}.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-size:14px;letter-spacing:.04em;border:1px solid transparent;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;white-space:nowrap}.btn:hover{transform:translateY(-1px)}.btn-gold{background:linear-gradient(135deg,#f0cc8c,#c89651);color:#1b1308;font-weight:600;box-shadow:0 8px 30px rgba(217,166,94,.22)}.btn-gold:hover{box-shadow:0 10px 36px rgba(217,166,94,.36)}.btn-ghost{border-color:var(--line2);color:var(--paper);background:rgba(10,15,19,.25);backdrop-filter:blur(8px)}.btn-ghost:hover{border-color:var(--gold);background:rgba(217,166,94,.1)}.btn-sm{padding:8px 15px;font-size:12.5px}.nav-ghost{font-size:12.5px;color:#e4eceb;padding:8px 4px;text-shadow:0 1px 8px rgba(0,0,0,.65)}.nav-ghost:hover{color:var(--paper)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}.hero-bg{position:absolute;inset:-3%;z-index:-3;background:#0a1116}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.02) contrast(1.03);animation:heroDrift 28s ease-in-out infinite alternate}@keyframes heroDrift{from{transform:scale(1.03)}to{transform:scale(1.085) translate3d(-.6%,0,0)}}.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,11,15,.94) 0%,rgba(7,11,15,.72) 32%,rgba(7,11,15,.22) 62%,rgba(7,11,15,.08) 100%),linear-gradient(0deg,rgba(7,11,15,.98) 0%,rgba(7,11,15,.12) 38%,rgba(7,11,15,.22) 100%)}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 22%,rgba(255,197,113,.2),transparent 46%),radial-gradient(ellipse at 12% 70%,rgba(42,133,142,.22),transparent 52%);pointer-events:none}.hero-inner{width:var(--wrap);margin:0 auto;padding:128px 0 70px;position:relative;z-index:2;width:var(--wrap)}.eyebrow{display:flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:25px}.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}.hero h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(78px,12vw,178px);line-height:.96;letter-spacing:.06em;text-shadow:0 10px 60px rgba(0,0,0,.35)}.hero h1 .latin{display:inline-block;vertical-align:.42em;font-family:var(--sans);font-size:clamp(11px,1vw,15px);letter-spacing:.5em;color:var(--gold2);margin-left:22px;font-weight:500;writing-mode:vertical-rl;border-left:1px solid var(--line2);padding-left:14px;line-height:1.2;text-shadow:none}.hero .tag{font-family:var(--serif);font-size:clamp(25px,3vw,42px);letter-spacing:.1em;color:#f6eddd;margin:22px 0 16px;font-weight:500;text-shadow:0 4px 24px rgba(0,0,0,.45)}.hero .lead{max-width:580px;color:#cbd3d2;font-size:15.5px;line-height:1.95;margin:0 0 30px;text-shadow:0 2px 12px rgba(0,0,0,.5)}.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.chip{border:1px solid var(--line2);border-radius:999px;padding:5px 13px;font-size:12px;color:#d3dada;background:rgba(8,13,17,.36);backdrop-filter:blur(8px);letter-spacing:.04em}.chip b{color:var(--gold2);font-weight:500}.hero-foot{position:absolute;right:32px;bottom:70px;z-index:2;writing-mode:vertical-rl;font-family:var(--serif);font-size:13px;letter-spacing:.34em;color:rgba(244,236,220,.6);display:flex;align-items:center;gap:14px}.hero-foot::after{content:"";width:1px;height:52px;background:linear-gradient(var(--gold),transparent)}.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.3em;color:rgba(239,231,216,.52);text-transform:uppercase}.scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--gold2),transparent);animation:drip 2.2s ease-in-out infinite}@keyframes drip{0%{transform:scaleY(.25);transform-origin:top;opacity:.2}55%{transform:scaleY(1);transform-origin:top;opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* shared sections */
+main{position:relative;z-index:1}section{padding:110px 0;position:relative}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:46px}.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:14px}.kicker::before{content:"";width:22px;height:1px;background:var(--gold)}h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.6vw,58px);line-height:1.15;letter-spacing:.05em;margin:0}h2 em{font-style:normal;color:var(--gold2)}.sub{color:var(--muted);max-width:540px;font-size:14.5px;line-height:1.9;margin:0}.rule{height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin:0}
+/* overview */
+.overview{background:linear-gradient(180deg,var(--ink),#0c141a 55%,var(--ink))}.ov-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}.quote{font-family:var(--serif);font-size:clamp(26px,2.7vw,38px);line-height:1.6;letter-spacing:.04em;color:#f3e9d7;margin:0 0 24px;position:relative}.quote::before{content:"“";position:absolute;left:-.58em;top:-.22em;color:var(--gold);opacity:.38;font-size:1.5em}.ov-text p{color:#b9c3c4;margin:0 0 17px;font-size:15px}.ov-text strong{color:var(--gold2);font-weight:500}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}.stat{background:#0b1319;padding:24px 20px 22px}.stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:500;color:#f4ead9;line-height:1.15;letter-spacing:.02em}.stat b small{font-family:var(--sans);font-size:12px;color:var(--gold);margin-left:3px;letter-spacing:.06em}.stat span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin-top:7px}.ov-note{margin-top:18px;font-size:11.5px;color:var(--faint);line-height:1.8}
+/* features */
+.features{background:var(--ink)}.fgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.fcard{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--ink2);min-height:330px;display:flex;align-items:flex-end;isolation:isolate;transition:transform .35s,border-color .35s}.fcard:hover{transform:translateY(-4px);border-color:rgba(217,166,94,.38)}.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.96)}.fcard:hover img{transform:scale(1.045)}.fcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 22%,rgba(6,10,13,.72) 66%,rgba(6,10,13,.96) 100%)}.fcard .fc-body{padding:26px 26px 24px;width:100%}.fnum{font-family:var(--mono);font-size:11px;color:var(--gold2);letter-spacing:.18em;margin-bottom:8px;display:flex;align-items:center;gap:9px}.fnum::after{content:"";height:1px;flex:0 0 24px;background:var(--gold);opacity:.7}.fcard h3{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.06em;margin:0 0 6px}.fcard h3 small{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.13em;margin-left:10px;font-weight:400;text-transform:uppercase}.fcard p{margin:0;color:#c5cdcc;font-size:13.5px;line-height:1.8;max-width:580px}.fcard.span7{grid-column:span 7}.fcard.span5{grid-column:span 5}.fcard.span4{grid-column:span 4}.fcard.span8{grid-column:span 8}.fcard.tall{min-height:410px}.fcard.small{min-height:300px}.ftag{display:inline-block;margin-top:13px;font-size:11px;color:var(--gold2);border:1px solid rgba(240,201,135,.28);border-radius:999px;padding:2px 10px;letter-spacing:.06em;background:rgba(8,12,15,.3)}
+/* gallery */
+.gallery{background:linear-gradient(180deg,#0a0f13,#0d151b 60%,#0a0f13)}.gwash{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:dense;gap:14px}.gitem{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1116;padding:0;display:block;width:100%;text-align:left;aspect-ratio:16/9;cursor:zoom-in;appearance:none}.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.93) brightness(.9)}.gitem:hover img{transform:scale(1.05);filter:saturate(1.05) brightness(1)}.gitem::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(5,9,12,.82));opacity:.9;transition:opacity .3s}.gitem:hover::after{opacity:.75}.gitem figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 15px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-family:var(--serif);font-size:19px;letter-spacing:.05em}.gitem figcaption small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold2);margin-bottom:3px;font-weight:400}.gitem .plus{width:27px;height:27px;border-radius:50%;border:1px solid rgba(239,231,216,.45);display:grid;place-items:center;font-family:var(--sans);font-size:16px;font-weight:300;flex:none;margin-bottom:3px;background:rgba(8,13,17,.35);backdrop-filter:blur(6px)}.gitem.w6{grid-column:span 6}.gitem.w4{grid-column:span 4}.gitem.w8{grid-column:span 8}.gitem.w3{grid-column:span 3}.gitem.w5{grid-column:span 5}.gitem.w7{grid-column:span 7}.gitem.tall{aspect-ratio:auto;min-height:100%}
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;color:var(--paper);max-width:min(1440px,96vw);width:96vw;max-height:96svh;overflow:visible}dialog.lb::backdrop{background:rgba(3,6,8,.9);backdrop-filter:blur(14px)}.lb-inner{position:relative;display:flex;flex-direction:column;gap:12px}.lb-frame{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#05090c;box-shadow:0 40px 120px rgba(0,0,0,.65)}.lb-frame img{width:100%;max-height:78svh;object-fit:contain;margin:auto}.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}.lb-bar .cap{font-family:var(--serif);font-size:19px;letter-spacing:.06em}.lb-bar .cap small{display:block;font-family:var(--mono);font-size:10px;color:var(--gold2);letter-spacing:.18em;margin-bottom:3px}.lb-btns{display:flex;gap:8px;align-items:center}.lb-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(16,23,29,.84);color:var(--paper);font-size:18px;line-height:1;display:grid;place-items:center;transition:border-color .2s,background .2s}.lb-btn:hover{border-color:var(--gold);background:rgba(217,166,94,.16)}.lb-count{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em;margin:0 6px}
+/* controls */
+.controls{background:var(--ink)}.ctl-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(20,30,37,.92),rgba(9,14,18,.92));padding:32px}.panel h3{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.08em;margin:0 0 22px;display:flex;align-items:center;gap:10px}.panel h3 i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);display:inline-block;font-style:normal}.keys{display:flex;flex-direction:column;gap:12px;align-items:center;user-select:none}.krow{display:flex;gap:8px;align-items:center;justify-content:center}.key{min-width:50px;height:50px;padding:0 13px;border-radius:10px;border:1px solid rgba(239,231,216,.2);border-bottom-width:3px;background:linear-gradient(180deg,#1a252d,#111a20);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:#e9e2d4;box-shadow:0 4px 12px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06)}.key.wide{min-width:104px}.key.xl{min-width:220px}.key.gold{border-color:rgba(217,166,94,.5);color:var(--gold2);background:linear-gradient(180deg,#2a2113,#17130b)}.key.cyan{border-color:rgba(122,214,220,.38);color:#c3f3f3;background:linear-gradient(180deg,#10262b,#0b171b)}.key small{font-family:var(--sans);font-size:10px;color:var(--muted);margin-left:7px;letter-spacing:.05em}.mouse{width:180px;height:235px;border-radius:88px;border:1px solid rgba(239,231,216,.22);background:linear-gradient(145deg,#19232b,#0d151a);position:relative;box-shadow:0 24px 44px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.09);margin:10px auto 0}.mouse::before{content:"";position:absolute;left:50%;top:0;width:1px;height:96px;background:rgba(239,231,216,.16)}.mouse::after{content:"";position:absolute;left:50%;top:92px;width:28px;height:46px;border-radius:14px;border:1px solid rgba(239,231,216,.28);transform:translateX(-50%);background:#0e151a}.mbtn{position:absolute;top:9px;width:70px;height:80px;font-size:11px;color:var(--gold2);display:flex;justify-content:center;padding-top:15px;letter-spacing:.05em}.mbtn.left{left:17px;border-radius:62px 8px 8px 0;border-right:1px solid rgba(239,231,216,.16);background:linear-gradient(180deg,rgba(217,166,94,.16),rgba(217,166,94,.02))}.mbtn.right{right:17px;border-radius:8px 62px 0 0;background:linear-gradient(180deg,rgba(122,214,220,.12),rgba(122,214,220,.01))}.mouse .wheel{position:absolute;left:50%;top:35px;width:8px;height:22px;border-radius:5px;background:rgba(239,231,216,.25);transform:translateX(-50%)}.ctl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}.ctl-list li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}.ctl-list li:last-child{border-bottom:0}.ctl-list b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--gold2);letter-spacing:.05em}.ctl-list span{color:#c4cccb;font-size:13.5px}.ctl-list strong{color:var(--paper);font-weight:500}.tip{margin-top:20px;padding:14px 16px;border-left:2px solid var(--cyan);background:rgba(122,214,220,.06);border-radius:0 10px 10px 0;font-size:12.5px;color:#b9c5c6;line-height:1.8}
+/* tech strip */
+.tech{background:#0c141a;padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.tgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}.titem b{font-family:var(--serif);font-size:27px;font-weight:500;color:#f2e8d7;display:block;line-height:1.2}.titem b small{font-family:var(--sans);font-size:11px;color:var(--gold);margin-left:2px;letter-spacing:.04em}.titem span{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:5px}
+/* changelog */
+.log{background:var(--ink)}.tl{position:relative;margin-left:6px;padding-left:36px}.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--gold),var(--line) 70%,transparent)}.entry{position:relative;padding:0 0 36px}.entry:last-child{padding-bottom:0}.entry::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);background:var(--ink);box-shadow:0 0 0 4px rgba(217,166,94,.08)}.entry .ver{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:9px}.entry .ver b{font-family:var(--serif);font-size:24px;font-weight:500;color:#f3e8d4;letter-spacing:.04em}.entry .ver em{font-style:normal;font-size:11.5px;border:1px solid rgba(217,166,94,.35);color:var(--gold2);border-radius:999px;padding:2px 10px;letter-spacing:.06em}.entry .ver time{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em}.entry p{margin:0;color:#b6c0c0;font-size:14px;max-width:900px}.entry p strong{color:#e9dfcd;font-weight:500}
+/* download / license */
+.download{background:linear-gradient(180deg,#0a0f13,#111c23)}.dl-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}.dl-main,.lic-card{border-radius:18px;border:1px solid var(--line);padding:36px}.dl-main{background:radial-gradient(ellipse at 12% 0%,rgba(217,166,94,.16),transparent 55%),linear-gradient(145deg,#121b22,#0b1116)}.dl-main h3{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.06em;margin:0 0 10px}.dl-main p{color:#b8c2c2;font-size:14px;max-width:560px;margin:0 0 22px}.dl-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.os-note{font-size:12px;color:var(--faint);line-height:1.8}.lic-card{background:rgba(9,14,18,.68)}.lic-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--gold2);border:1px solid rgba(217,166,94,.35);padding:5px 11px;border-radius:999px;margin-bottom:16px}.lic-card h3{font-family:var(--serif);font-size:24px;font-weight:500;margin:0 0 8px;letter-spacing:.04em}.lic-card ul{margin:0 0 16px;padding:0;list-style:none}.lic-card li{font-size:13px;color:#b8c2c2;padding:6px 0 6px 20px;position:relative}.lic-card li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.75}.lic-card li.no::before{background:var(--seal)}.lic-card li strong{color:#ece2d1;font-weight:500}.lic-foot{font-size:11.5px;color:var(--faint);line-height:1.8}.lic-foot a{color:var(--gold2);border-bottom:1px solid rgba(217,166,94,.35)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.foot-in{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}.foot-brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:20px;letter-spacing:.1em}.foot-brand small{font-family:var(--sans);font-size:9px;color:var(--faint);letter-spacing:.2em;margin-left:6px}.foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.foot-links a:hover{color:var(--paper)}.foot-copy{font-size:11px;color:var(--faint);line-height:1.8;margin-top:14px;max-width:620px}.to-top{position:fixed;right:20px;bottom:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,15,19,.8);backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:40}.to-top.show{opacity:1;pointer-events:auto}.to-top:hover{border-color:var(--gold);transform:translateY(-2px)}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:1040px){.nav-links{display:none}.ov-grid{grid-template-columns:1fr;gap:40px}.tgrid{grid-template-columns:repeat(3,1fr);row-gap:28px}.features .span7,.features .span5,.features .span8,.features .span4{grid-column:span 12}.fcard.tall{min-height:360px}.ctl-grid,.dl-grid{grid-template-columns:1fr}.gwash .w3,.gwash .w4,.gwash .w5{grid-column:span 6}.gwash .w7,.gwash .w8{grid-column:span 12}}
+@media(max-width:760px){:root{--wrap:min(100% - 36px,1220px)}section{padding:76px 0}.nav{height:60px}.nav-ghost{display:none}.hero-inner{padding:110px 0 86px}.hero-foot{display:none}.hero h1 .latin{margin-left:12px}.hero .lead{font-size:14.5px}.section-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:32px}.ov-grid{gap:30px}.stats{grid-template-columns:1fr 1fr}.stat{padding:20px 16px}.stat b{font-size:27px}.gwash{grid-template-columns:repeat(2,1fr)}.gwash .w3,.gwash .w4,.gwash .w5,.gwash .w6,.gwash .w7,.gwash .w8{grid-column:span 1}.gitem{aspect-ratio:4/3}.gitem.tall{aspect-ratio:auto}.gitem figcaption{font-size:15px;padding:12px 12px 11px}.gitem .plus{display:none}.panel{padding:24px 18px}.key{min-width:42px;height:44px;font-size:12px}.key.wide{min-width:86px}.mouse{transform:scale(.88);transform-origin:center;margin-bottom:-6px}.tl{padding-left:28px}.entry::before{left:-26px}.tgrid{grid-template-columns:1fr 1fr;gap:22px 16px}.dl-main,.lic-card{padding:26px 20px}.gdown{grid-column:span 1}.scroll-hint{display:none}.foot-in{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero-bg img{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">跳到主要内容</a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="墨泽 MOZE 首页"><span class="seal">墨</span>墨泽<small>MOZE</small></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#overview">概览</a><a href="#features">特色</a><a href="#gallery">画面</a><a href="#controls">操作</a><a href="#changelog">更新</a><a href="#download">下载与许可</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-ghost" href="https://github.com/appjgdymbf/moze" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-gold btn-sm" href="play/">在线试玩 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="墨泽 MOZE 首屏">
+  <div class="hero-bg" aria-hidden="true"><img src="shots/02_explore.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Three.js / WebGL2 · 手写光影样片 · v8</div>
+    <h1>墨泽<span class="latin">MOZE</span></h1>
+    <div class="tag">雨落湖山，刀起成扇。</div>
+    <p class="lead">一场雨刚停。古亭的曲瓦还在滴水，湖心的钢铁栈桥亮着暖灯，地上的积水映出破云而出的太阳。拔刀时，一片银蓝到暖金的刀气掠过；击杀时，十余把彩墨小刀自扇轴依次绽放，散入湖风。</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="play/">▶ 立即在线试玩</a>
+      <a class="btn btn-ghost" href="https://github.com/appjgdymbf/moze/releases/latest" target="_blank" rel="noopener">↓ 下载离线包</a>
+      <a class="btn btn-ghost" href="https://github.com/appjgdymbf/moze" target="_blank" rel="noopener">查看源码 ↗</a>
+    </div>
+    <div class="hero-meta">
+      <span class="chip"><b>v8</b> · 雨后初晴</span>
+      <span class="chip">桌面浏览器 · 无需安装</span>
+      <span class="chip">三阵 18 只 · 约 25–30 秒一局</span>
+      <span class="chip">仅击杀 / 大招出现彩墨</span>
+    </div>
+  </div>
+  <div class="hero-foot" aria-hidden="true">雨后初晴 · 湖光如镜 · 刀意成扇</div>
+  <div class="scroll-hint" aria-hidden="true"><span>向下探索</span><i></i></div>
+</section>
+
+<section id="overview" class="overview">
+  <div class="wrap">
+    <div class="ov-grid">
+      <div class="ov-text reveal">
+        <div class="kicker">01 / 概览 · Overview</div>
+        <p class="quote">把东方水墨的静，<br>与废土工业的硬，放在同一片湖岸上。</p>
+        <p>《墨泽 MOZE》是一套完全用 <strong>Three.js / WebGL2</strong> 手写的单人动作光影样片：没有引擎商城素材拼盘，也没有用视频贴片伪造的“水墨”。湖是平面的真实反射，雨是粒子与法线，刀气是自写着色器的半透明刀形，击杀后的刀扇是一柄一柄用 Canvas 画出来的。</p>
+        <p>向左是蓝花楹、石灯、听湖亭与石碑；向右是复用了《零号站》工业纹理的可走钢铁栈桥——开孔钢格栅下能看到湖水，走到尽头是旋转雷达与遥测屏仍亮着的废弃平台。默认天气是<strong>雨后初晴</strong>：湿木、湿石、湿瓦、湿叶，二十余片积水带着涟漪与周围景物的轮廓光。</p>
+        <p>它不是 3A 写实：有程序化生成的可敬之处，也有低模树、近似倒影与手工曲面瓦顶的边界。所有实测数据与不足，都在下方与仓库 README 中如实写明。</p>
+      </div>
+      <div class="reveal">
+        <div class="stats" aria-label="作品数据">
+          <div class="stat"><b>120,000<small>根</small></b><span>风摆草叶 · 合并网格</span></div>
+          <div class="stat"><b>22<small>片</small></b><span>贴合地形的雨后积水</span></div>
+          <div class="stat"><b>15–23<small>把</small></b><span>每击展开的彩墨刀扇</span></div>
+          <div class="stat"><b>28<small>m</small></b><span>可走的钢栈桥到湖心平台</span></div>
+          <div class="stat"><b>108 + 180</b><span>檐下弧形木椽 · 瓦当圆盘</span></div>
+          <div class="stat"><b>145.5<small>fps</small></b><span>v8 1080p 截图档 · RTX 5060 Laptop</span></div>
+        </div>
+        <p class="ov-note">* 帧率为 Edge headless 本机实测（内部渲染 1.25×、4× MSAA、Bloom 全开）；真实浏览器会因同机负载而异。7 组 Playwright 自动化测试全部通过。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="kicker">02 / 特色 · Craft</div><h2>六种质感，<em>一场雨后</em></h2></div>
+      <p class="sub">每一处都经过多轮返工：从弯曲的刀、扇形展开的墨刃，到瓦檐的举折、积水的羽化边。下面是这一版最值得看的地方。</p>
+    </div>
+    <div class="fgrid">
+      <article class="fcard span7 tall reveal">
+        <img src="shots/04_sabre_fan.jpg" alt="彩墨刀扇击杀：十余把带金柄与弧刃的彩色小刀自扇轴展开" loading="lazy">
+        <div class="fc-body"><div class="fnum">01 · INK SABRE FAN</div><h3>彩墨刀扇<small>悲扇 · 画秋风意</small></h3><p>不再是一团彩点或飘带。每一击都是一把完整弯刀挥出的半透明刀气；击杀时自金色扇轴依次展开彩墨小刀——金柄、椭圆刀镡、弧形单刃、暗脊亮刃、枯笔飞白与刀尖墨点，随后散成彩滴、云雾、湖面彩环与朱砂印。</p><span class="ftag">仅击杀与 Q 大招出现彩墨</span></div>
+      </article>
+      <article class="fcard span5 tall reveal">
+        <img src="shots/16_after_rain_ground.jpg" alt="雨后的地面：深色反光积水、羽化水边与扩散的雨圈" loading="lazy">
+        <div class="fc-body"><div class="fnum">02 · AFTER THE RAIN</div><h3>雨后初晴<small>Puddles &amp; Drips</small></h3><p>冷蓝天光里低阳破云；湿叶、湿木、湿石、湿瓦与湿钢各换了粗糙度和明暗。二十二片积水贴合真实地形网格，径向羽化水边，用清漆物理材质和一次性环境立方体贴图映出附近树、亭、桥与天空，另有残滴从檐角落下。</p><span class="ftag">清漆高光 · 雨圈涟漪 · 64 颗残滴</span></div>
+      </article>
+      <article class="fcard span4 small reveal">
+        <img src="shots/14_bridge_radar.jpg" alt="湖心平台的圆角发电机机壳、圆形风扇罩与卷顶控制台" loading="lazy">
+        <div class="fc-body"><div class="fnum">03 · STEEL CAUSEWAY</div><h3>钢铁栈桥<small>Station Zero × Moze</small></h3><p>开孔钢格栅与菱形花纹板、圆管栏杆、圆角钢梁、旋转的七叶风扇与拱顶罐体；走到尽头是雷达、红灯与遥测屏。工业的橙锈与湖岸的青绿在同一阵风里。</p>
+      </article>
+      <article class="fcard span4 small reveal">
+        <img src="shots/08_pavilion.jpg" alt="听湖亭：三重曲面瓦檐、弧形木椽、瓦当与四角铜铃" loading="lazy">
+        <div class="fc-body"><div class="fnum">04 · CURVED ROOF</div><h3>曲瓦听湖亭<small>Tinghu Pavilion</small></h3><p>不再用四棱锥凑数：三重檐由参数曲面捏出凹曲线举折与四角起翘，配 108 根檐下弧形木椽、180 枚瓦当圆盘、垂脊卷珠与铜铃；石基与栏杆也都倒角、圆木化。</p>
+      </article>
+      <article class="fcard span4 small reveal">
+        <img src="shots/02_explore.jpg" alt="雨后湖面：细密波纹、远山薄雾、旧木桥与右侧钢栈桥" loading="lazy">
+        <div class="fc-body"><div class="fnum">05 · WATER &amp; LIGHT</div><h3>细波湖面<small>Water &amp; Light</small></h3><p>1024²、118 个多尺度方向波法线带来近细远密的涟漪；平面反射、4K HDRI、ACES、Bloom、调色与 4× MSAA 叠出通透的雨后湖光，岸边旧木桥与右侧钢桥同映一水。</p>
+      </article>
+      <article class="fcard span8 small reveal">
+        <img src="shots/12_bridge_deck.jpg" alt="钢栈桥上的第一人称视角：开孔格栅桥面与暖色吊灯" loading="lazy">
+        <div class="fc-body"><div class="fnum">06 · FEEL &amp; FRAME PACING</div><h3>手感与稳帧<small>Built by hand</small></h3><p>输入缓冲连斩、方向镜头滚转、白/金命中火花、微顿帧、虫体受击回弹；剑补光常驻避免重编译全场材质，加载时真实预热刀、虫与刀气，草与粒子移出反射层，空墨迹画布不再每帧清空重传。加了几百个圆角件和动态细节，仍把帧时间稳住。</p><span class="ftag">7/7 自动化测试 · 风探针 p95 ≈ 8.4 ms</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="kicker">03 / 画面 · Gallery</div><h2>湖边的一夜一晨，<em>皆是手作</em></h2></div>
+      <p class="sub">以下均为 1920×1080 实机截图，未做后期修图。点击任意一张放大，可键盘 ← → 翻阅。（图中为加载完成后的实时 WebGL2 画面。）</p>
+    </div>
+    <div class="gwash" id="gwash"></div>
+  </div>
+</section>
+
+<section id="controls" class="controls">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="kicker">04 / 操作 · Controls</div><h2>一把弯刀，<em>三式连斩</em></h2></div>
+      <p class="sub">推荐新版 Edge / Chrome 桌面浏览器，键鼠操作。点击画面锁定鼠标即可 360° 环视，Esc 松开指针。在线试玩与离线包内容完全一致。</p>
+    </div>
+    <div class="ctl-grid">
+      <div class="panel reveal">
+        <h3><i></i>键鼠布局 <small style="font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.1em;margin-left:auto">WASD + MOUSE</small></h3>
+        <div class="keys" aria-label="键鼠示意图">
+          <div class="krow"><span class="key cyan">W</span></div>
+          <div class="krow"><span class="key cyan">A</span><span class="key cyan">S</span><span class="key cyan">D</span></div>
+          <div class="krow" style="margin-top:4px"><span class="key wide">Shift<small>跑 / 闪避</small></span><span class="key xl gold">空格<small>拔刀</small></span></div>
+          <div class="krow" style="margin-top:4px"><span class="key cyan">Q<small>万象</small></span><span class="key">Esc<small>松手</small></span></div>
+          <div class="mouse" aria-hidden="true"><span class="wheel"></span><span class="mbtn left">左键 · 斩</span><span class="mbtn right">右键 · 弹反</span></div>
+          <p style="font-size:11.5px;color:var(--faint);margin:4px 0 0;text-align:center;letter-spacing:.05em">移动鼠标：360° 环视 · 枪口般的方向镜头反馈</p>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <h3><i style="background:var(--gold);box-shadow:0 0 12px var(--gold)"></i>怎么玩</h3>
+        <ul class="ctl-list">
+          <li><b>左键</b><span><strong>斩。</strong>三段连斩：右→左、左→右、斜下劈。收招前点击会被缓存，到可接招帧自动出下一刀；每刀都带完整刀气与残影。</span></li>
+          <li><b>右键</b><span><strong>弹反。</strong>虫身亮橙光、蓄势到中段时按下右键——弹回攻击、使其眩晕并掉 2 血，还能回复更多墨意；近垂直的金色刀弧就是它。</span></li>
+          <li><b>Shift / 空格</b><span><strong>奔跑 / 闪避。</strong>风景中按住 Shift 奔跑；战斗中按 Shift 或空格触发带无敌帧的短闪，有冷却。</span></li>
+          <li><b>Q</b><span><strong>万象 · 彩墨刀扇。</strong>命中、弹反、击杀会攒墨意；满 100 后按 Q：巨大的 23 把刀彩墨扇面从天而降，范围重创并眩晕全场。</span></li>
+          <li><b>Esc</b><span><strong>松开鼠标。</strong>指针解锁后战斗冻结，可接电话、截图；再次点击画面锁定继续。</span></li>
+        </ul>
+        <div class="tip">没打过时先别急着按左键：看虫子的蓄势光，右键弹反会让它自己把命送上来。没血了也没关系——自动回落风景、满血，随时再点右下角「拔刀」。杀完三阵 18 只，湖面会替你收下这场雨。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tech" aria-label="技术参数">
+  <div class="wrap tgrid">
+    <div class="titem"><b>WebGL2</b><span>Three.js r187 · 手写 GLSL</span></div>
+    <div class="titem"><b>4× MSAA</b><span>HalfFloat HDR · ACES · Bloom</span></div>
+    <div class="titem"><b>1024²</b><span>湖面平面反射 · 3072² 阴影</span></div>
+    <div class="titem"><b>0 longtask</b><span>加载预热后开战 · 探针实测</span></div>
+    <div class="titem"><b>7 / 7</b><span>Playwright 自动化回归</span></div>
+    <div class="titem"><b>CC0 + MIT</b><span>第三方素材 · 本体非商业许可</span></div>
+  </div>
+</section>
+
+<section id="changelog" class="log">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="kicker">05 / 更新 · Changelog</div><h2>从第一片湖，到<em>成扇的刀</em></h2></div>
+      <p class="sub">完整逐版记录、每轮实测帧时间与测试输出在 <a href="https://github.com/appjgdymbf/moze#readme" target="_blank" rel="noopener" style="color:var(--gold2);border-bottom:1px solid rgba(217,166,94,.35)">README</a>；这里只留最值得记住的几步。</p>
+    </div>
+    <div class="tl reveal">
+      <div class="entry"><div class="ver"><b>v8 · 雨后初晴</b><em>当前版本</em><time>2026</time></div><p><strong>积水映景、瓦顶完工。</strong>为积水实拍 CubeCamera 环境立方体贴图，水洼里出现附近树/亭/桥与天空；加入径向 alpha 羽化水边、缩小雨圈与 64 颗檐角/桥架残滴。曲面瓦顶补上 108 根弧形木椽与 180 枚实例化瓦当，檐口封边加厚。</p></div>
+      <div class="entry"><div class="ver"><b>v7 · 雨后天气</b><time>2026</time></div><p><strong>刚下完雨。</strong>新增默认 <code>rain</code> 天光、潮湿地面与湿木石瓦钢，二十二片贴地积水（物理清漆 + 水波法线 + 深色湿土边）与循环涟漪；听湖亭三层四棱锥屋顶换成参数曲面三重檐瓦顶，四角起翘、有瓦纹与铜铃。</p></div>
+      <div class="entry"><div class="ver"><b>v6 · 刀意与曲面</b><time>2026</time></div><p><strong>击打改成刀的样子；外形去方块化。</strong>直剑重做为单刃弯刀，每刀有完整刀气；飘带龙退场，击杀由原创彩墨刀扇接管（15–23 把带金柄刀镡的弧刃小刀）。栈桥/机舱/控制台/石灯/石碑/亭子全面倒角、圆形、曲面化，圆角机壳里装上会转的七叶风扇。</p></div>
+      <div class="entry"><div class="ver"><b>v5 · 稳帧与湖光</b><time>2026</time></div><p><strong>性能根因修复。</strong>常驻剑补光避免点光数量变化触发全场重编译（1.5s 开战卡顿消失）；加载时真实预热；1024²/118 波多尺度水面法线；输入缓冲连斩、白/金命中火花、微顿帧、虫体受击回弹；空墨迹画布不再逐帧上传。</p></div>
+      <div class="entry"><div class="ver"><b>v1–v4 · 从湖到钢桥</b><time>2026</time></div><p>湖畔 3D 彩墨击杀、三阵战斗、听湖亭与石碑；把《零号站》的 MetalWalkway001 开孔钢格栅与 DiamondPlate001 菱形钢板等纹理搬进湖心，造出真正能走上去的 <strong>SECTOR 07 钢铁栈桥</strong> 与雷达观测平台。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><div class="kicker">06 / 下载与许可 · Play &amp; License</div><h2>现在就去<em>湖边</em></h2></div>
+      <p class="sub">在线版开箱即玩；离线包适合没有稳定网络或想收藏的人。源码公开可读，但请先读许可——它允许自由的非商业使用，不允许拿去赚钱。</p>
+    </div>
+    <div class="dl-grid">
+      <div class="dl-main reveal">
+        <h3>三种靠近墨泽的方式</h3>
+        <p>在线版已部署在 GitHub Pages，与离线包同源同构建；若在线体验较慢，推荐下载 95.5 MB 的离线包在本地跑，加载更快、也更有氛围。</p>
+        <div class="dl-btns">
+          <a class="btn btn-gold" href="play/">▶ 在线试玩 · 打开游戏界面</a>
+          <a class="btn btn-ghost" href="https://github.com/appjgdymbf/moze/releases/latest" target="_blank" rel="noopener">↓ moze-v8.zip · 95.5 MB</a>
+          <a class="btn btn-ghost" href="https://github.com/appjgdymbf/moze" target="_blank" rel="noopener">源代码 · GitHub ↗</a>
+        </div>
+        <p class="os-note"><strong style="color:var(--muted);font-weight:500">离线包：</strong>Windows 解压后双击 <code>PLAY.cmd</code>（需要 Node.js 18+），或在该目录执行 <code>node server.cjs</code>，浏览器打开 <code>http://127.0.0.1:8793/</code>。不要直接双击 <code>index.html</code>：<code>file://</code> 读不到模型与贴图，会显示中文提示页。<br><strong style="color:var(--muted);font-weight:500">在线版：</strong>推荐桌面版 Edge / Chrome（WebGL2）；首次载入约需数秒（正把约 95 MB 的 HDRI、模型与贴图读进显存并为刀/虫预热着色器）。</p>
+      </div>
+      <aside class="lic-card reveal" aria-label="许可协议">
+        <div class="lic-badge">SPDX · POLYFORM-NONCOMMERCIAL-1.0.0</div>
+        <h3>有限制的开源协议</h3>
+        <ul>
+          <li><strong>可以：</strong>个人学习、研究、实验、非商业游玩；复制、修改、分享原始或修改版本（须附带协议与署名）。</li>
+          <li class="no"><strong>不可以：</strong>任何商业用途——商业产品、付费服务、广告变现、公司内部商业运营等，均需事先取得书面商业授权。</li>
+          <li class="no"><strong>不可：</strong>移除版权与许可声明、暗示作者背书。</li>
+        </ul>
+        <p class="lic-foot">原创代码、着色器、程序化模型、文案与截图 © 2026 云渡川（appjgdymbf），按 <a href="https://github.com/appjgdymbf/moze/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a> 提供。商业授权请通过 GitHub <a href="https://github.com/appjgdymbf" target="_blank" rel="noopener">@appjgdymbf</a> 联系。第三方：Three.js（MIT）、Poly Haven 与 ambientCG 素材（CC0），仍适用其原许可，详见 <a href="https://github.com/appjgdymbf/moze/blob/main/dist/assets/CREDITS.txt" target="_blank" rel="noopener">CREDITS</a>。</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div><a class="foot-brand" href="#top"><span class="seal" aria-hidden="true">墨</span>墨泽<small>MOZE</small></a><div class="foot-copy">© 2026 云渡川（appjgdymbf）· 用 Three.js 与手写着色器在湖边搭的一场雨。<br>原创部分依 PolyForm Noncommercial License 1.0.0 提供，禁止商业用途；第三方素材许可见仓库 CREDITS。</div></div>
+      <nav class="foot-links" aria-label="页脚链接"><a href="https://github.com/appjgdymbf/moze" target="_blank" rel="noopener">GitHub</a><a href="play/">在线试玩</a><a href="https://github.com/appjgdymbf/moze/releases/latest" target="_blank" rel="noopener">离线包</a><a href="https://github.com/appjgdymbf/moze/blob/main/LICENSE" target="_blank" rel="noopener">许可协议</a><a href="https://github.com/appjgdymbf/moze#readme" target="_blank" rel="noopener">完整 README</a></nav>
+    </div>
+  </div>
+</footer>
+<a class="to-top" id="toTop" href="#top" aria-label="回到顶部">↑</a>
+
+<dialog class="lb" id="lb" aria-label="画面预览">
+  <div class="lb-inner">
+    <div class="lb-frame"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-bar"><div class="cap"><small id="lbNo"></small><span id="lbCap"></span></div><div class="lb-btns"><span class="lb-count" id="lbCount"></span><button class="lb-btn" id="lbPrev" aria-label="上一张">←</button><button class="lb-btn" id="lbNext" aria-label="下一张">→</button><button class="lb-btn" id="lbClose" aria-label="关闭预览">×</button></div></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var shots=[
+    {src:"shots/02_explore.jpg",title:"雨后初晴的湖畔",sub:"01 · EXPLORE",cls:"w7 tall",alt:"初始机位：右侧钢栈桥、旧木桥、远处古亭与雨后湖面"},
+    {src:"shots/16_after_rain_ground.jpg",title:"满地积水与雨圈",sub:"02 · PUDDLES",cls:"w5",alt:"岸边道路上的深色反光积水、羽化水边与涟漪"},
+    {src:"shots/04_sabre_fan.jpg",title:"彩墨刀扇 · 击杀",sub:"03 · INK SABRE FAN",cls:"w5",alt:"击杀时彩墨小刀组成的扇形刀光与朱砂印"},
+    {src:"shots/08_pavilion.jpg",title:"听湖亭 · 曲瓦三重檐",sub:"04 · TINGHU PAVILION",cls:"w7",alt:"雨后的听湖亭：曲面瓦顶、木椽、瓦当与铜铃"},
+    {src:"shots/01_lake.jpg",title:"细波湖光",sub:"05 · WATER & LIGHT",cls:"w4",alt:"雨后夕照透出云层，湖面呈现细密波纹与倒影"},
+    {src:"shots/11_bridge_entry.jpg",title:"SECTOR 07 · 湖岸栈桥",sub:"06 · STEEL CAUSEWAY",cls:"w4",alt:"钢铁栈桥入口：SECTOR 07 匾、圆管栏杆与潮湿钢板"},
+    {src:"shots/12_bridge_deck.jpg",title:"格栅桥面上，暖灯亮起",sub:"07 · ON THE GRATING",cls:"w4",alt:"从钢栈桥上望向圆形平台、雷达与暖色吊灯"},
+    {src:"shots/14_bridge_radar.jpg",title:"废弃的湖心观测站",sub:"08 · BEACON PLATFORM",cls:"w4",alt:"湖心平台的圆角发电机、旋转风扇、遥测屏与控制台"},
+    {src:"shots/10_lantern.jpg",title:"圆塔石灯与桥头",sub:"09 · STONE LANTERN",cls:"w4",alt:"雨后的圆塔石灯、钢栈桥入口与旧木桥"},
+    {src:"shots/06_ult.jpg",title:"万象 · 彩墨刀扇",sub:"10 · ULTIMATE",cls:"w4",alt:"大招时在空中展开的更大彩墨刀扇与彩墨爆散"},
+    {src:"shots/13_bridge_platform.jpg",title:"从湖心平台回望人间",sub:"11 · LOOKING BACK",cls:"w6",alt:"从湖心平台回望钢桥、古亭、蓝花楹与湖岸"},
+    {src:"shots/05_sabre_fan_b.jpg",title:"刀扇的另一瞬",sub:"12 · INK BLADES",cls:"w6",alt:"连续击杀时两扇彩墨刀光叠在一起的瞬间"}
+  ];
+  var g=document.getElementById("gwash"), frag=document.createDocumentFragment();
+  shots.forEach(function(s,i){ var b=document.createElement("button"); b.type="button"; b.className="gitem "+s.cls; b.setAttribute("data-i",i); b.setAttribute("aria-label","放大：" + s.title); b.innerHTML='<img src="'+s.src+'" alt="'+s.alt+'" loading="lazy" decoding="async"><figcaption><span><small>'+s.sub+'</small>'+s.title+'</span><span class="plus" aria-hidden="true">+</span></figcaption>'; frag.appendChild(b); });
+  g.appendChild(frag);
+  // reveal
+  var rev=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:.12,rootMargin:"0px 0px -8% 0px"}); rev.forEach(function(el){ io.observe(el); }); } else { rev.forEach(function(el){ el.classList.add("in"); }); }
+  // nav + to-top
+  var nav=document.getElementById("nav"), toTop=document.getElementById("toTop");
+  function onScroll(){ var y=window.scrollY||0; nav.classList.toggle("scrolled", y>36); toTop.classList.toggle("show", y>700); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  // lightbox
+  var lb=document.getElementById("lb"), lbImg=document.getElementById("lbImg"), lbCap=document.getElementById("lbCap"), lbNo=document.getElementById("lbNo"), lbCount=document.getElementById("lbCount");
+  var cur=0, opener=null;
+  function show(i){ cur=(i+shots.length)%shots.length; var s=shots[cur]; lbImg.src=s.src; lbImg.alt=s.alt; lbCap.textContent=s.title; lbNo.textContent=s.sub; lbCount.textContent=String(cur+1).padStart(2,"0")+" / "+String(shots.length).padStart(2,"0"); }
+  function openLb(i,btn){ opener=btn||null; show(i); if(typeof lb.showModal==="function"){ lb.showModal(); document.documentElement.style.overflow="hidden"; } else { lb.setAttribute("open",""); } }
+  function closeLb(){ if(typeof lb.close==="function"){ lb.close(); } else { lb.removeAttribute("open"); } document.documentElement.style.overflow=""; if(opener) opener.focus(); }
+  g.addEventListener("click", function(e){ var b=e.target.closest(".gitem"); if(b) openLb(parseInt(b.getAttribute("data-i"),10), b); });
+  document.getElementById("lbClose").addEventListener("click", closeLb);
+  document.getElementById("lbPrev").addEventListener("click", function(){ show(cur-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ show(cur+1); });
+  lb.addEventListener("close", function(){ document.documentElement.style.overflow=""; if(opener) opener.focus(); });
+  lb.addEventListener("click", function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener("keydown", function(e){ if(!lb.hasAttribute("open")) return; if(e.key==="ArrowLeft"){ show(cur-1); e.preventDefault(); } else if(e.key==="ArrowRight"){ show(cur+1); e.preventDefault(); } else if(e.key==="Escape"){ closeLb(); } });
+})();
+</script>
+</body>
+</html>

@@ -35,10 +35,30 @@
 > 说明：这里把“地上都是积水”做成了偏风格化的清漆水膜 + 涟漪；不是流体模拟，积水不反射树木/亭子实体（只反射 HDRI 与太阳/高光），也没有真实的踩水波纹；湿身不改变角色/虫的材质。亭顶是程序化曲面而非扫描/手工雕刻瓦片。
 
 
-**GitHub 主页：<https://github.com/appjgdymbf/moze>　·　离线包下载：<https://github.com/appjgdymbf/moze/releases/latest>**
+**GitHub 仓库：<https://github.com/appjgdymbf/moze>　·　在线试玩：<https://appjgdymbf.github.io/moze/play/>　·　项目主页：<https://appjgdymbf.github.io/moze/>　·　离线包：<https://github.com/appjgdymbf/moze/releases/latest>**
 
-## 立即玩（GitHub 版）
+> **许可协议：PolyForm Noncommercial License 1.0.0** —— 可自由学习、研究与非商业游玩，**禁止任何商业用途**；详见文末「协议」与 [LICENSE](LICENSE)。
 
+
+## 简介
+
+《墨泽 MOZE》是一套用 **Three.js / WebGL2** 从零程序化搭建的 **东方水墨 × 硬核废土** 动作光影样片。默认场景是**雨后初晴**：冷蓝天光与薄雾里破云的低阳照着湿透的湖畔，村路、岸边、亭前、桥头散落着二十余片带涟漪的积水，倒映天空与周围树、亭、桥的轮廓；听湖亭顶着三重曲面瓦檐、木椽与瓦当，四角铜铃下还滴着雨。
+
+向左是湖光山色与古亭石碑，向右是复用了《零号站》工业纹理的可走钢铁栈桥——开孔钢格栅、菱形花纹钢板、圆管栏杆、圆角机舱、旋转风扇罩与湖心雷达平台。拔刀后，单刃弯刀挥出完整的半透明刀气，击杀时展开原创的**彩墨刀扇**——十余把带金柄、刀镡、弧刃与飞白线的彩墨小刀自扇轴依次绽放，随后散作彩墨滴、云雾、湖面彩环与朱砂印（只有击杀才冒彩墨）。
+
+| 项目 | 内容 |
+|---|---|
+| 类型 | 单人动作光影样片 / 可走 3D 湖畔景区 |
+| 技术 | Three.js r187、WebGL2、PMREM HDRI、物理材质、自定义 GLSL、程序化几何与 Canvas 墨迹绘制 |
+| 一局 | 三阵 18 只、两种虫、一把弯刀，约 25–30 秒 |
+| 操作 | 点击锁定鼠标环视；WASD 走，Shift 跑；空格或「拔刀」开战；左键斩、右键弹反、Shift/空格闪避、Q 彩墨刀扇、Esc 松手 |
+| 画面 | 4× MSAA HalfFloat + ACES + Bloom + 调色；1024² 平面湖面反射；3072² PCF 阴影；多尺度水面法线；120,000 风摆草叶 |
+| 实测 | Edge headless / RTX 5060 Laptop：v8 截图档 145.5 fps（1080p 内部 1.25×）；7/7 自动化测试通过 |
+| 许可 | **PolyForm Noncommercial 1.0.0（禁止商业用途）**；第三方素材 CC0 / MIT，详见 [LICENSE](LICENSE) 与 [CREDITS](dist/assets/CREDITS.txt) |
+
+## 立即玩（GitHub 版 / 在线版）
+
+- **在线直接玩（GitHub Pages）**：打开 <https://appjgdymbf.github.io/moze/play/>，无需安装；先看项目界面 <https://appjgdymbf.github.io/moze/>。
 - **下载离线包**：进入 [Releases](https://github.com/appjgdymbf/moze/releases/latest) 下载 `moze-v8.zip`，解压后双击 `PLAY.cmd`（或 `node server.cjs`），浏览器打开 <http://127.0.0.1:8793/>。不要直接双击 `index.html`。
 - **直接跑仓库里的可玩版**：克隆本仓库后，`cd moze`（仓库根目录），执行 `node dist/server.cjs`，打开 <http://127.0.0.1:8793/>；Windows 也可双击 `dist\PLAY.cmd`。
 - **从源码重建**：`npm install` → `node tools/build.cjs` → `node dist/server.cjs`；测试 `node tests/run_all.cjs`。需要 Node.js 18+、新版 Edge/Chrome（WebGL2）。
@@ -148,6 +168,14 @@ moze/
 ```
 
 重建：`node tools/build.cjs`；截图：`node tools/make_shots.cjs`；测试：`node tests/run_all.cjs`；帧探针：`node tools/perf_probe.cjs`。
+
+## 协议（License）
+
+- **原创部分**：本项目自行编写的源代码、着色器、程序化模型/场景、界面、文档与截图，采用 **PolyForm Noncommercial License 1.0.0**（SPDX：`PolyForm-Noncommercial-1.0.0`），完整法律文本见 [LICENSE](LICENSE) 与 <https://polyformproject.org/licenses/noncommercial/1.0.0>。
+- **您可以**：为个人、学习、研究、实验、非营利等非商业目的使用、复制、修改与分享本作品；再分发时必须附带本协议与版权声明。
+- **您不可以**：将本作品或其修改版用于任何商业目的（含商业产品、付费服务、广告变现、公司内部商业运营等）；不得移除版权、许可与来源声明；不得暗示作者为您背书。
+- **商业授权**：如需商业使用，请先通过 GitHub [@appjgdymbf](https://github.com/appjgdymbf) 联系版权人另行取得书面许可。
+- **第三方组件**：Three.js r187 及 `RoundedBoxGeometry` 按 MIT；Poly Haven HDRI/模型与 ambientCG 贴图为 CC0；它们仍适用原许可，详见 [dist/assets/CREDITS.txt](dist/assets/CREDITS.txt)。
 
 ## 素材与许可
 
