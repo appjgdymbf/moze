@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>墨泽 MOZE — 雨后初晴的湖畔弯刀动作光影样片</title>
-<meta name="description" content="墨泽 MOZE：Three.js / WebGL2 手写的东方水墨 × 硬核废土动作光影样片。雨后初晴、积水映景、彩墨刀扇、可走钢铁栈桥、曲瓦听湖亭。可在线试玩。">
+<title>墨泽 MOZE · 雨停之后，去湖心拔刀</title>
+<meta name="description" content="雨刚停，湖心有人拔刀。一个打开浏览器就能玩的东方水墨动作小品：走过满地积水的湖岸与亮着暖灯的钢铁栈桥，用一把弯刀斩出彩墨刀扇。">
 <meta name="theme-color" content="#0b1014">
-<meta property="og:title" content="墨泽 MOZE — 雨后初晴 · 彩墨刀扇">
-<meta property="og:description" content="雨落湖山，刀起成扇。Three.js / WebGL2 手写的东方水墨 × 硬核废土动作光影样片。">
+<meta property="og:title" content="墨泽 MOZE · 雨停之后，去湖心拔刀">
+<meta property="og:description" content="雨刚停。去湖心，拔刀。一个打开浏览器就能玩的东方水墨动作小品。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="shots/04_sabre_fan.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c8492f'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='serif' font-size='38' font-weight='700' fill='%23f6ead8'%3E%E5%A2%A8%3C/text%3E%3C/svg%3E">
@@ -64,10 +64,10 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
 <section class="hero" aria-label="墨泽 MOZE 首屏">
   <div class="hero-bg" aria-hidden="true"><img src="shots/02_explore.jpg" alt="" fetchpriority="high"></div>
   <div class="hero-inner">
-    <div class="eyebrow">Three.js / WebGL2 · 手写光影样片 · v8</div>
+    <div class="eyebrow">A RAIN-SOAKED LAKE · A BLADE LIKE INK</div>
     <h1>墨泽<span class="latin">MOZE</span></h1>
-    <div class="tag">雨落湖山，刀起成扇。</div>
-    <p class="lead">一场雨刚停。古亭的曲瓦还在滴水，湖心的钢铁栈桥亮着暖灯，地上的积水映出破云而出的太阳。拔刀时，一片银蓝到暖金的刀气掠过；击杀时，十余把彩墨小刀自扇轴依次绽放，散入湖风。</p>
+    <div class="tag">雨刚停。去湖心，拔刀。</div>
+    <p class="lead">木栈桥还滴着水，古亭的瓦檐映着刚破云的太阳。穿过满地积水的湖岸，走上那座亮着暖灯的钢铁栈桥——拔刀的瞬间，一道银蓝转暖金的刀气掠过湖面；斩落时，十余把彩墨小刀自扇轴一路绽开。</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="play/">▶ 立即在线试玩</a>
       <a class="btn btn-ghost" href="https://github.com/appjgdymbf/moze/releases/latest" target="_blank" rel="noopener">↓ 下载离线包</a>
@@ -75,12 +75,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
     </div>
     <div class="hero-meta">
       <span class="chip"><b>v8</b> · 雨后初晴</span>
-      <span class="chip">桌面浏览器 · 无需安装</span>
+      <span class="chip">打开浏览器 · 直接开玩</span>
       <span class="chip">三阵 18 只 · 约 25–30 秒一局</span>
-      <span class="chip">仅击杀 / 大招出现彩墨</span>
+      <span class="chip">每一刀 · 都有形状</span>
     </div>
   </div>
-  <div class="hero-foot" aria-hidden="true">雨后初晴 · 湖光如镜 · 刀意成扇</div>
+  <div class="hero-foot" aria-hidden="true">雨刚停 · 湖光如镜 · 刀起成扇</div>
   <div class="scroll-hint" aria-hidden="true"><span>向下探索</span><i></i></div>
 </section>
 
@@ -88,22 +88,22 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
   <div class="wrap">
     <div class="ov-grid">
       <div class="ov-text reveal">
-        <div class="kicker">01 / 概览 · Overview</div>
-        <p class="quote">把东方水墨的静，<br>与废土工业的硬，放在同一片湖岸上。</p>
-        <p>《墨泽 MOZE》是一套完全用 <strong>Three.js / WebGL2</strong> 手写的单人动作光影样片：没有引擎商城素材拼盘，也没有用视频贴片伪造的“水墨”。湖是平面的真实反射，雨是粒子与法线，刀气是自写着色器的半透明刀形，击杀后的刀扇是一柄一柄用 Canvas 画出来的。</p>
-        <p>向左是蓝花楹、石灯、听湖亭与石碑；向右是复用了《零号站》工业纹理的可走钢铁栈桥——开孔钢格栅下能看到湖水，走到尽头是旋转雷达与遥测屏仍亮着的废弃平台。默认天气是<strong>雨后初晴</strong>：湿木、湿石、湿瓦、湿叶，二十余片积水带着涟漪与周围景物的轮廓光。</p>
-        <p>它不是 3A 写实：有程序化生成的可敬之处，也有低模树、近似倒影与手工曲面瓦顶的边界。所有实测数据与不足，都在下方与仓库 README 中如实写明。</p>
+        <div class="kicker">01 / 湖岸 · The Lake</div>
+        <p class="quote">有些湖，白天是风景，<br>雨后才适合拔刀。</p>
+        <p>《墨泽》是一个打开浏览器就能逛、也能打的小世界。雨刚停，湖面浮着薄雾，旧木桥、石灯、听湖亭和蓝花楹都还带着水汽。沿着土路向前，一座橙黑相间的钢铁栈桥从岸边伸进湖心，亮着暖灯，像一场旧工业留下的梦。</p>
+        <p>走过去，桥面会把你带到旋转的雷达和仍亮着青色遥测屏的废弃观测站。拔刀时，银蓝到暖金的刀气掠过水面；斩落的一瞬，彩墨小刀自扇轴展开，像把一整扇秋风泼进了湖里。</p>
+        <p>这里有古老的亭、现代工业的桥、东方水墨的刀，也有雨后温润的天光。它不大，但每一步都值得停下来看看。</p>
       </div>
       <div class="reveal">
         <div class="stats" aria-label="作品数据">
-          <div class="stat"><b>120,000<small>根</small></b><span>风摆草叶 · 合并网格</span></div>
-          <div class="stat"><b>22<small>片</small></b><span>贴合地形的雨后积水</span></div>
-          <div class="stat"><b>15–23<small>把</small></b><span>每击展开的彩墨刀扇</span></div>
-          <div class="stat"><b>28<small>m</small></b><span>可走的钢栈桥到湖心平台</span></div>
-          <div class="stat"><b>108 + 180</b><span>檐下弧形木椽 · 瓦当圆盘</span></div>
-          <div class="stat"><b>145.5<small>fps</small></b><span>v8 1080p 截图档 · RTX 5060 Laptop</span></div>
+          <div class="stat"><b>120,000<small>根</small></b><span>随风轻摆的草叶</span></div>
+          <div class="stat"><b>22<small>片</small></b><span>雨后地上的积水</span></div>
+          <div class="stat"><b>15–23<small>把</small></b><span>每一扇展开的彩墨小刀</span></div>
+          <div class="stat"><b>28<small>m</small></b><span>可走的钢铁栈桥到湖心平台</span></div>
+          <div class="stat"><b>108 + 180</b><span>听湖亭檐下木椽与瓦当</span></div>
+          <div class="stat"><b>1<small>把</small></b><span>弯刀 · 三式连斩</span></div>
         </div>
-        <p class="ov-note">* 帧率为 Edge headless 本机实测（内部渲染 1.25×、4× MSAA、Bloom 全开）；真实浏览器会因同机负载而异。7 组 Playwright 自动化测试全部通过。</p>
+        <p class="ov-note">所有画面均为浏览器实时渲染。步入其中，便能看到风、雨、光与刀各自流动。</p>
       </div>
     </div>
   </div>
@@ -112,33 +112,33 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
 <section id="features" class="features">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="kicker">02 / 特色 · Craft</div><h2>六种质感，<em>一场雨后</em></h2></div>
-      <p class="sub">每一处都经过多轮返工：从弯曲的刀、扇形展开的墨刃，到瓦檐的举折、积水的羽化边。下面是这一版最值得看的地方。</p>
+      <div><div class="kicker">02 / 看点 · Highlights</div><h2>雨、桥、亭、刀，<em>各成一景</em></h2></div>
+      <p class="sub">从第一眼的雨光，到最后收刀时散入湖风的一抹颜色。</p>
     </div>
     <div class="fgrid">
       <article class="fcard span7 tall reveal">
         <img src="shots/04_sabre_fan.jpg" alt="彩墨刀扇击杀：十余把带金柄与弧刃的彩色小刀自扇轴展开" loading="lazy">
-        <div class="fc-body"><div class="fnum">01 · INK SABRE FAN</div><h3>彩墨刀扇<small>悲扇 · 画秋风意</small></h3><p>不再是一团彩点或飘带。每一击都是一把完整弯刀挥出的半透明刀气；击杀时自金色扇轴依次展开彩墨小刀——金柄、椭圆刀镡、弧形单刃、暗脊亮刃、枯笔飞白与刀尖墨点，随后散成彩滴、云雾、湖面彩环与朱砂印。</p><span class="ftag">仅击杀与 Q 大招出现彩墨</span></div>
+        <div class="fc-body"><div class="fnum">01 · INK SABRE FAN</div><h3>彩墨刀扇<small>Ink Sabre Fan</small></h3><p>刀出，不只是光。每一击先是一道有脊有刃、带护手与刀柄的弯刀刀气；斩落时，十余把彩墨小刀从金色扇轴依次展开——金柄、刀镡、弧刃，笔锋里还带着飞白。随后散成墨滴、云雾与湖面彩环，只留下一枚朱砂印。</p><span class="ftag">每一击都有形状 · 只在大招与击杀时绽放</span></div>
       </article>
       <article class="fcard span5 tall reveal">
         <img src="shots/16_after_rain_ground.jpg" alt="雨后的地面：深色反光积水、羽化水边与扩散的雨圈" loading="lazy">
-        <div class="fc-body"><div class="fnum">02 · AFTER THE RAIN</div><h3>雨后初晴<small>Puddles &amp; Drips</small></h3><p>冷蓝天光里低阳破云；湿叶、湿木、湿石、湿瓦与湿钢各换了粗糙度和明暗。二十二片积水贴合真实地形网格，径向羽化水边，用清漆物理材质和一次性环境立方体贴图映出附近树、亭、桥与天空，另有残滴从檐角落下。</p><span class="ftag">清漆高光 · 雨圈涟漪 · 64 颗残滴</span></div>
+        <div class="fc-body"><div class="fnum">02 · AFTER THE RAIN</div><h3>雨后初晴<small>After the Rain</small></h3><p>雨停后的第一缕太阳。木、石、瓦、叶、钢都还是湿的。二十二片积水贴在地形上，倒映出旁边的树影、亭角与钢桥的光；雨珠还在从檐角落下，一圈圈涟漪把天空揉皱。</p><span class="ftag">湿瓦 · 镜面积水 · 檐角残滴</span></div>
       </article>
       <article class="fcard span4 small reveal">
         <img src="shots/14_bridge_radar.jpg" alt="湖心平台的圆角发电机机壳、圆形风扇罩与卷顶控制台" loading="lazy">
-        <div class="fc-body"><div class="fnum">03 · STEEL CAUSEWAY</div><h3>钢铁栈桥<small>Station Zero × Moze</small></h3><p>开孔钢格栅与菱形花纹板、圆管栏杆、圆角钢梁、旋转的七叶风扇与拱顶罐体；走到尽头是雷达、红灯与遥测屏。工业的橙锈与湖岸的青绿在同一阵风里。</p>
+        <div class="fc-body"><div class="fnum">03 · STEEL CAUSEWAY</div><h3>钢铁栈桥<small>Station Zero × Moze</small></h3><p>沿着工业的旧梦走到湖心。开孔钢格栅下就是湖水，橙锈扶手、圆管栏杆、会转的散热风扇、拱顶罐与弧形软管一路相随，尽头是旋转雷达与亮着青色遥测屏的废弃观测站。</p>
       </article>
       <article class="fcard span4 small reveal">
         <img src="shots/08_pavilion.jpg" alt="听湖亭：三重曲面瓦檐、弧形木椽、瓦当与四角铜铃" loading="lazy">
-        <div class="fc-body"><div class="fnum">04 · CURVED ROOF</div><h3>曲瓦听湖亭<small>Tinghu Pavilion</small></h3><p>不再用四棱锥凑数：三重檐由参数曲面捏出凹曲线举折与四角起翘，配 108 根檐下弧形木椽、180 枚瓦当圆盘、垂脊卷珠与铜铃；石基与栏杆也都倒角、圆木化。</p>
+        <div class="fc-body"><div class="fnum">04 · CURVED ROOF</div><h3>曲瓦听湖亭<small>Tinghu Pavilion</small></h3><p>把古意做成有重量的曲线。三重檐凹曲举折、四角上翘，檐下有 108 根弧形木椽与 180 枚瓦当；雨里挂着水光，檐角铜铃下还有残滴。</p>
       </article>
       <article class="fcard span4 small reveal">
         <img src="shots/02_explore.jpg" alt="雨后湖面：细密波纹、远山薄雾、旧木桥与右侧钢栈桥" loading="lazy">
-        <div class="fc-body"><div class="fnum">05 · WATER &amp; LIGHT</div><h3>细波湖面<small>Water &amp; Light</small></h3><p>1024²、118 个多尺度方向波法线带来近细远密的涟漪；平面反射、4K HDRI、ACES、Bloom、调色与 4× MSAA 叠出通透的雨后湖光，岸边旧木桥与右侧钢桥同映一水。</p>
+        <div class="fc-body"><div class="fnum">05 · WATER &amp; LIGHT</div><h3>细波湖面<small>Water &amp; Light</small></h3><p>风一来，整面湖都在呼吸。细密水纹从近处一直铺到远山，旧木桥与钢栈桥在同一片水里留下两种倒影；破云的太阳把云影与霞色都揉进了波光。</p>
       </article>
       <article class="fcard span8 small reveal">
         <img src="shots/12_bridge_deck.jpg" alt="钢栈桥上的第一人称视角：开孔格栅桥面与暖色吊灯" loading="lazy">
-        <div class="fc-body"><div class="fnum">06 · FEEL &amp; FRAME PACING</div><h3>手感与稳帧<small>Built by hand</small></h3><p>输入缓冲连斩、方向镜头滚转、白/金命中火花、微顿帧、虫体受击回弹；剑补光常驻避免重编译全场材质，加载时真实预热刀、虫与刀气，草与粒子移出反射层，空墨迹画布不再每帧清空重传。加了几百个圆角件和动态细节，仍把帧时间稳住。</p><span class="ftag">7/7 自动化测试 · 风探针 p95 ≈ 8.4 ms</span></div>
+        <div class="fc-body"><div class="fnum">06 · FEEL &amp; FRAME PACING</div><h3>手感与稳帧<small>Feel &amp; Flow</small></h3><p>每一刀都算数。可预输入的三连斩、方向镜头回馈、白/金命中火花、微顿帧与受击回弹，让每次出手都有回响。预热着色器、常驻补光与分层反射，也让画面始终跟得上手。</p><span class="ftag">三连斩可预输入 · 命中回弹 · 自适应画质</span></div>
       </article>
     </div>
   </div>
@@ -147,8 +147,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
 <section id="gallery" class="gallery">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="kicker">03 / 画面 · Gallery</div><h2>湖边的一夜一晨，<em>皆是手作</em></h2></div>
-      <p class="sub">以下均为 1920×1080 实机截图，未做后期修图。点击任意一张放大，可键盘 ← → 翻阅。（图中为加载完成后的实时 WebGL2 画面。）</p>
+      <div><div class="kicker">03 / 画面 · Gallery</div><h2>光落下来，<em>湖就亮了</em></h2></div>
+      <p class="sub">雨光、刀光、钢与木。挑一张点开，键盘 ← → 翻阅。</p>
     </div>
     <div class="gwash" id="gwash"></div>
   </div>
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
   <div class="wrap">
     <div class="section-head reveal">
       <div><div class="kicker">04 / 操作 · Controls</div><h2>一把弯刀，<em>三式连斩</em></h2></div>
-      <p class="sub">推荐新版 Edge / Chrome 桌面浏览器，键鼠操作。点击画面锁定鼠标即可 360° 环视，Esc 松开指针。在线试玩与离线包内容完全一致。</p>
+      <p class="sub">点击画面锁住鼠标即可 360° 环视，Esc 随时松手。在线版与下载版内容一致，配一副键盘鼠标就能出发。</p>
     </div>
     <div class="ctl-grid">
       <div class="panel reveal">
@@ -181,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
           <li><b>Q</b><span><strong>万象 · 彩墨刀扇。</strong>命中、弹反、击杀会攒墨意；满 100 后按 Q：巨大的 23 把刀彩墨扇面从天而降，范围重创并眩晕全场。</span></li>
           <li><b>Esc</b><span><strong>松开鼠标。</strong>指针解锁后战斗冻结，可接电话、截图；再次点击画面锁定继续。</span></li>
         </ul>
-        <div class="tip">没打过时先别急着按左键：看虫子的蓄势光，右键弹反会让它自己把命送上来。没血了也没关系——自动回落风景、满血，随时再点右下角「拔刀」。杀完三阵 18 只，湖面会替你收下这场雨。</div>
+        <div class="tip">不用记太多：看见虫身亮起橙光就按右键弹反；墨意攒满按 Q。就算被咬三次，也只是回到雨后的湖边，随时点右下角重新拔刀。杀完三阵十八只，湖面会替你收下这场雨。</div>
       </div>
     </div>
   </div>
@@ -192,24 +192,24 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
     <div class="titem"><b>WebGL2</b><span>Three.js r187 · 手写 GLSL</span></div>
     <div class="titem"><b>4× MSAA</b><span>HalfFloat HDR · ACES · Bloom</span></div>
     <div class="titem"><b>1024²</b><span>湖面平面反射 · 3072² 阴影</span></div>
-    <div class="titem"><b>0 longtask</b><span>加载预热后开战 · 探针实测</span></div>
-    <div class="titem"><b>7 / 7</b><span>Playwright 自动化回归</span></div>
-    <div class="titem"><b>CC0 + MIT</b><span>第三方素材 · 本体非商业许可</span></div>
+    <div class="titem"><b>自适应画质</b><span>弱显卡自动降低渲染负载</span></div>
+    <div class="titem"><b>无外部 CDN</b><span>所有素材随站点一同托管</span></div>
+    <div class="titem"><b>桌面浏览器</b><span>Chrome / Edge / Firefox · WebGL2</span></div>
   </div>
 </section>
 
 <section id="changelog" class="log">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="kicker">05 / 更新 · Changelog</div><h2>从第一片湖，到<em>成扇的刀</em></h2></div>
-      <p class="sub">完整逐版记录、每轮实测帧时间与测试输出在 <a href="https://github.com/appjgdymbf/moze#readme" target="_blank" rel="noopener" style="color:var(--gold2);border-bottom:1px solid rgba(217,166,94,.35)">README</a>；这里只留最值得记住的几步。</p>
+      <div><div class="kicker">05 / 更新 · Changelog</div><h2>一湖一雨，<em>一刀一扇</em></h2></div>
+      <p class="sub">一版一版，把湖边的光和手里的刀磨成今天的样子。更多记录在 <a href="https://github.com/appjgdymbf/moze#readme" target="_blank" rel="noopener" style="color:var(--gold2);border-bottom:1px solid rgba(217,166,94,.35)">README</a>。</p>
     </div>
     <div class="tl reveal">
-      <div class="entry"><div class="ver"><b>v8 · 雨后初晴</b><em>当前版本</em><time>2026</time></div><p><strong>积水映景、瓦顶完工。</strong>为积水实拍 CubeCamera 环境立方体贴图，水洼里出现附近树/亭/桥与天空；加入径向 alpha 羽化水边、缩小雨圈与 64 颗檐角/桥架残滴。曲面瓦顶补上 108 根弧形木椽与 180 枚实例化瓦当，檐口封边加厚。</p></div>
-      <div class="entry"><div class="ver"><b>v7 · 雨后天气</b><time>2026</time></div><p><strong>刚下完雨。</strong>新增默认 <code>rain</code> 天光、潮湿地面与湿木石瓦钢，二十二片贴地积水（物理清漆 + 水波法线 + 深色湿土边）与循环涟漪；听湖亭三层四棱锥屋顶换成参数曲面三重檐瓦顶，四角起翘、有瓦纹与铜铃。</p></div>
-      <div class="entry"><div class="ver"><b>v6 · 刀意与曲面</b><time>2026</time></div><p><strong>击打改成刀的样子；外形去方块化。</strong>直剑重做为单刃弯刀，每刀有完整刀气；飘带龙退场，击杀由原创彩墨刀扇接管（15–23 把带金柄刀镡的弧刃小刀）。栈桥/机舱/控制台/石灯/石碑/亭子全面倒角、圆形、曲面化，圆角机壳里装上会转的七叶风扇。</p></div>
-      <div class="entry"><div class="ver"><b>v5 · 稳帧与湖光</b><time>2026</time></div><p><strong>性能根因修复。</strong>常驻剑补光避免点光数量变化触发全场重编译（1.5s 开战卡顿消失）；加载时真实预热；1024²/118 波多尺度水面法线；输入缓冲连斩、白/金命中火花、微顿帧、虫体受击回弹；空墨迹画布不再逐帧上传。</p></div>
-      <div class="entry"><div class="ver"><b>v1–v4 · 从湖到钢桥</b><time>2026</time></div><p>湖畔 3D 彩墨击杀、三阵战斗、听湖亭与石碑；把《零号站》的 MetalWalkway001 开孔钢格栅与 DiamondPlate001 菱形钢板等纹理搬进湖心，造出真正能走上去的 <strong>SECTOR 07 钢铁栈桥</strong> 与雷达观测平台。</p></div>
+      <div class="entry"><div class="ver"><b>v8 · 雨后初晴</b><em>当前版本</em><time>2026</time></div><p><strong>积水开始映出湖岸，瓦顶落了椽与瓦当。</strong>为水洼拍下环境贴图，水边做了羽化，檐角和桥架还挂着残滴；听湖亭添上 108 根弧形木椽与 180 枚瓦当。</p></div>
+      <div class="entry"><div class="ver"><b>v7 · 雨后天气</b><time>2026</time></div><p><strong>湖岸下起了雨。</strong>木、石、瓦、叶、钢都淋湿了，满地积水带着涟漪；听湖亭换上曲面三重檐瓦顶，四角起翘，瓦当与铜铃在雨里闪光。</p></div>
+      <div class="entry"><div class="ver"><b>v6 · 刀意与曲线</b><time>2026</time></div><p><strong>武器有了刀的样子，场景有了弧度。</strong>单刃弯刀挥出完整刀气，击杀展开彩墨刀扇；钢桥、机舱、控制台、石灯与古亭都去掉方盒感，机壳里还装上了会转的七叶风扇。</p></div>
+      <div class="entry"><div class="ver"><b>v5 · 稳帧与湖光</b><time>2026</time></div><p><strong>让画面跟得上手。</strong>彻底解决开战卡顿，重做细波湖面；连斩可预输入，命中有火花、微顿帧与受击回弹。</p></div>
+      <div class="entry"><div class="ver"><b>v1–v4 · 从湖到钢桥</b><time>2026</time></div><p>从一片湖、一座古亭，到可以真正走上去的 <strong>SECTOR 07 钢铁栈桥</strong> 与湖心雷达站。湖岸的风景与工业的记忆，从此连在了一起。</p></div>
     </div>
   </div>
 </section>
@@ -217,29 +217,29 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
 <section id="download" class="download">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><div class="kicker">06 / 下载与许可 · Play &amp; License</div><h2>现在就去<em>湖边</em></h2></div>
-      <p class="sub">在线版开箱即玩；离线包适合没有稳定网络或想收藏的人。源码公开可读，但请先读许可——它允许自由的非商业使用，不允许拿去赚钱。</p>
+      <div><div class="kicker">06 / 下载与许可 · Play &amp; License</div><h2>雨停了，<em>去湖边走走</em></h2></div>
+      <p class="sub">可以直接在浏览器里玩，也可以把整座湖下载到电脑上。源码公开可读，欢迎学习与交流。</p>
     </div>
     <div class="dl-grid">
       <div class="dl-main reveal">
-        <h3>三种靠近墨泽的方式</h3>
-        <p>在线版已部署在 GitHub Pages，与离线包同源同构建；若在线体验较慢，推荐下载 95.5 MB 的离线包在本地跑，加载更快、也更有氛围。</p>
+        <h3>推门即入</h3>
+        <p>在线版与离线包是同一座湖。打开网页就能玩；想要更快的载入和收藏，可以下载约 95 MB 的离线包。</p>
         <div class="dl-btns">
           <a class="btn btn-gold" href="play/">▶ 在线试玩 · 打开游戏界面</a>
           <a class="btn btn-ghost" href="https://github.com/appjgdymbf/moze/releases/latest" target="_blank" rel="noopener">↓ moze-v8.zip · 95.5 MB</a>
           <a class="btn btn-ghost" href="https://github.com/appjgdymbf/moze" target="_blank" rel="noopener">源代码 · GitHub ↗</a>
         </div>
-        <p class="os-note"><strong style="color:var(--muted);font-weight:500">离线包：</strong>Windows 解压后双击 <code>PLAY.cmd</code>（需要 Node.js 18+），或在该目录执行 <code>node server.cjs</code>，浏览器打开 <code>http://127.0.0.1:8793/</code>。不要直接双击 <code>index.html</code>：<code>file://</code> 读不到模型与贴图，会显示中文提示页。<br><strong style="color:var(--muted);font-weight:500">在线版：</strong>推荐桌面版 Edge / Chrome（WebGL2）；首次载入约需数秒（正把约 95 MB 的 HDRI、模型与贴图读进显存并为刀/虫预热着色器）。</p>
+        <p class="os-note"><strong style="color:var(--muted);font-weight:500">离线包：</strong>Windows 解压后双击 <code>PLAY.cmd</code>（需要 Node.js 18+），或在该目录执行 <code>node server.cjs</code>，浏览器打开 <code>http://127.0.0.1:8793/</code>。不要直接双击 <code>index.html</code>。<br><strong style="color:var(--muted);font-weight:500">在线版：</strong>桌面版 Chrome / Edge / Firefox（需 WebGL2 与硬件加速）；首次进入会读取约 95 MB 的场景素材，稍等几秒到十几秒属正常。若设备较旧，会自动改用较轻的画质；浏览器未启用 WebGL2 时会给出提示与解决办法。</p>
       </div>
       <aside class="lic-card reveal" aria-label="许可协议">
         <div class="lic-badge">SPDX · POLYFORM-NONCOMMERCIAL-1.0.0</div>
-        <h3>有限制的开源协议</h3>
+        <h3>免费玩，但不商用</h3>
         <ul>
           <li><strong>可以：</strong>个人学习、研究、实验、非商业游玩；复制、修改、分享原始或修改版本（须附带协议与署名）。</li>
           <li class="no"><strong>不可以：</strong>任何商业用途——商业产品、付费服务、广告变现、公司内部商业运营等，均需事先取得书面商业授权。</li>
           <li class="no"><strong>不可：</strong>移除版权与许可声明、暗示作者背书。</li>
         </ul>
-        <p class="lic-foot">原创代码、着色器、程序化模型、文案与截图 © 2026 云渡川（appjgdymbf），按 <a href="https://github.com/appjgdymbf/moze/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a> 提供。商业授权请通过 GitHub <a href="https://github.com/appjgdymbf" target="_blank" rel="noopener">@appjgdymbf</a> 联系。第三方：Three.js（MIT）、Poly Haven 与 ambientCG 素材（CC0），仍适用其原许可，详见 <a href="https://github.com/appjgdymbf/moze/blob/main/dist/assets/CREDITS.txt" target="_blank" rel="noopener">CREDITS</a>。</p>
+        <p class="lic-foot">原创代码、着色器、程序化场景、文案与截图 © 2026 云渡川（appjgdymbf），按 <a href="https://github.com/appjgdymbf/moze/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a> 提供。商业授权请通过 GitHub <a href="https://github.com/appjgdymbf" target="_blank" rel="noopener">@appjgdymbf</a> 联系。第三方：Three.js（MIT）、Poly Haven 与 ambientCG 素材（CC0），详见 <a href="https://github.com/appjgdymbf/moze/blob/main/dist/assets/CREDITS.txt" target="_blank" rel="noopener">CREDITS</a>。</p>
       </aside>
     </div>
   </div>
@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 34px;background:#070b0e}.
 <footer>
   <div class="wrap">
     <div class="foot-in">
-      <div><a class="foot-brand" href="#top"><span class="seal" aria-hidden="true">墨</span>墨泽<small>MOZE</small></a><div class="foot-copy">© 2026 云渡川（appjgdymbf）· 用 Three.js 与手写着色器在湖边搭的一场雨。<br>原创部分依 PolyForm Noncommercial License 1.0.0 提供，禁止商业用途；第三方素材许可见仓库 CREDITS。</div></div>
+      <div><a class="foot-brand" href="#top"><span class="seal" aria-hidden="true">墨</span>墨泽<small>MOZE</small></a><div class="foot-copy">© 2026 云渡川（appjgdymbf）· 雨停之后，去湖心拔刀。<br>原创部分依 PolyForm Noncommercial License 1.0.0 提供，禁止商业用途；第三方素材许可见仓库 CREDITS。</div></div>
       <nav class="foot-links" aria-label="页脚链接"><a href="https://github.com/appjgdymbf/moze" target="_blank" rel="noopener">GitHub</a><a href="play/">在线试玩</a><a href="https://github.com/appjgdymbf/moze/releases/latest" target="_blank" rel="noopener">离线包</a><a href="https://github.com/appjgdymbf/moze/blob/main/LICENSE" target="_blank" rel="noopener">许可协议</a><a href="https://github.com/appjgdymbf/moze#readme" target="_blank" rel="noopener">完整 README</a></nav>
     </div>
   </div>
