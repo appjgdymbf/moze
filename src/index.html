@@ -1,0 +1,23 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>墨泽 · MOZE — 湖光</title><link rel='icon' href='data:,'><link rel='stylesheet' href='main.css'></head><body>
+<canvas id='gl'></canvas>
+<div id='dmg'></div>
+<canvas id='inkoverlay'></canvas>
+<div id='loading'><div class='ld-k'>MOZE // A LAKE STUDY</div><div class='ld-t'>墨泽</div><div class='ld-s'>山 光 水 色 · 一 刀 成 墨</div><div class='ld-status'>正在引水成湖…</div><div class='ld-bar'><i id='ld-fill'></i></div></div>
+<div id='hud'>
+  <div id='exploreUi'>
+    <div class='ex-title'>墨泽<span>MOZE</span></div>
+    <div class='ex-sub'>暮 色 · 镜 湖</div>
+    <div id='hint'>点击画面锁定鼠标 · WASD 走动 · Shift 奔跑 · 空格拔剑</div>
+    <button id='btnFight'><span class='bf-cn'>拔剑</span><span class='bf-en'>SPACE</span></button>
+  </div>
+  <div id='battleUi'>
+    <div class='bh-tl'><div class='bh-k'>MOZE <i>//</i> 湖心惊动<span id='bhWave'>第一阵</span></div><div id='bhPips'><i></i><i></i><i></i></div><div class='bh-meter'><div id='bhMeter'><i></i></div><span id='bhUlt'>Q · 万象</span></div></div>
+    <div class='bh-tr'><span>已斩</span><b id='bhKills'>0</b><em id='bhTotal'>/ 18</em></div>
+    <div id='bhCombo'><span>连斩</span><b>×0</b></div>
+    <div class='bh-hint'><kbd>WASD</kbd> 走位 <u>·</u> <kbd>左键</kbd> 斩 <u>·</u> <kbd>右键</kbd> 弹反 <u>·</u> <kbd>Shift</kbd> 闪避 <u>·</u> <kbd>Q</kbd> 万象 <u>·</u> <kbd>Esc</kbd> 松手</div>
+  </div>
+  <div id='bigTitle'><div class='bt-cn'></div><div class='bt-en'></div><div class='bt-stats'></div></div>
+  <div id='waveMsg'></div>
+  <div id='lockMsg'>点击画面 · 继续</div>
+</div>
+<script>if(location.protocol==='file:'){document.getElementById('loading').innerHTML="<div class='ld-k'>MOZE // A LAKE STUDY</div><div class='ld-t'>墨泽</div><div class='ld-s'>请通过本地服务器打开</div><div style='max-width:620px;margin-top:26px;font:400 13px/2.1 \"Noto Sans SC\",sans-serif;letter-spacing:.08em;color:rgba(244,234,217,.78)'>现在是 file:// 本地页面，浏览器会拦截贴图与模型读取。<br>请关闭本页，双击文件夹里的 <b style='color:#ffd3a2'>PLAY.cmd</b>；或访问 <b style='color:#ffd3a2'>http://127.0.0.1:8793/</b>。<br>不要直接双击 index.html。</div>";}else{var s=document.createElement('script');s.src='main.js';document.body.appendChild(s);}</script></body></html>

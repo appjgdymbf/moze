@@ -1,0 +1,8 @@
+const fs=require('fs'), path=require('path'); const W=512,H=512; const waves=[]; let seed=12345; const rnd=()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
+for(let i=0;i<46;i++){ const kx=Math.round((rnd()*2-1)*16), ky=Math.round((rnd()*2-1)*16); if(kx===0&&ky===0) continue; const mag=Math.hypot(kx,ky); const amp=(1/Math.pow(mag,1.15))*(.55+rnd()*.9); waves.push({kx,ky,amp,ph:rnd()*Math.PI*2}); }
+const nx=new Float32Array(W*H), ny=new Float32Array(W*H); let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+for(let y=0;y<H;y++) for(let x=0;x<W;x++){ let dx=0,dy=0; for(const w of waves){ const a=2*Math.PI*(w.kx*x/W+w.ky*y/H)+w.ph; const c=Math.cos(a)*w.amp; dx+=c*w.kx; dy+=c*w.ky; } nx[y*W+x]=dx; ny[y*W+x]=dy; mnx=Math.min(mnx,dx); mxx=Math.max(mxx,dx); mny=Math.min(mny,dy); mxy=Math.max(mxy,dy); }
+const strength=1.6; const raw=Buffer.alloc(W*H*4); // PPM for sharp? use raw + sharp
+const data=Buffer.alloc(W*H*3); const norm=Math.max(Math.abs(mnx),Math.abs(mxx),Math.abs(mny),Math.abs(mxy));
+for(let i=0;i<W*H;i++){ let a=-nx[i]/norm*strength, b=-ny[i]/norm*strength, c=1; const l=Math.hypot(a,b,c); a/=l;b/=l;c/=l; data[i*3]=Math.round((a*.5+.5)*255); data[i*3+1]=Math.round((b*.5+.5)*255); data[i*3+2]=Math.round((c*.5+.5)*255); }
+(async()=>{ const sharp=require('C:/Users/qzq11/.npm-global/node_modules/sharp'); const out=path.join(__dirname,'..','dist','assets','textures'); fs.mkdirSync(out,{recursive:true}); await sharp(data,{raw:{width:W,height:H,channels:3}}).jpeg({quality:92,chromaSubsampling:'4:4:4'}).toFile(path.join(out,'waternormals.jpg')); await sharp(data,{raw:{width:W,height:H,channels:3}}).resize(256,256).jpeg({quality:86}).toFile(path.join(__dirname,'..','dev','waternormals_preview.jpg')); console.log('water normals written'); })();

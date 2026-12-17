@@ -1,0 +1,27 @@
+{
+  "pixelRatio": 1.25,
+  "blades": 120000,
+  "colliders": 18,
+  "fps": 145.5,
+  "final": {
+    "mode": "calm",
+    "hp": 3,
+    "kills": 18,
+    "alive": 0,
+    "queue": 0,
+    "wave": 2,
+    "meter": 100,
+    "combo": 1,
+    "bestCombo": 12,
+    "x": 0.72,
+    "z": 9.65,
+    "y": 3.44,
+    "lookYaw": 0.19,
+    "lookPitch": 0.52,
+    "locked": false,
+    "test": true,
+    "sword": false,
+    "time": 33.65
+  },
+  "logs": []
+}

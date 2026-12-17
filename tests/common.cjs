@@ -1,0 +1,6 @@
+let chromium; try{ ({chromium}=require('playwright')); }catch(e){ ({chromium}=require('C:/Users/qzq11/.npm-global/node_modules/playwright')); }
+const EDGE=process.env.EDGE_PATH||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const BASE=process.env.BASE_URL||'http://127.0.0.1:8793/';
+const ARGS=['--ignore-gpu-blocklist','--enable-webgl','--use-angle=d3d11','--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling'];
+async function open(q='',opts={}){ const browser=await chromium.launch({executablePath:EDGE,headless:true,args:ARGS}); const page=await browser.newPage({viewport:opts.viewport||{width:1600,height:900}}); const logs=[]; page.on('pageerror',e=>logs.push('[pageerror] '+(e.stack||e.message).slice(0,1500))); page.on('console',m=>{ if(m.type()==='error') logs.push('[console.error] '+m.text().slice(0,400)); }); await page.goto(BASE+(q?'?'+q:''),{waitUntil:'load',timeout:30000}); await page.waitForFunction(()=>window.__moze&&window.__moze.S.ready,{timeout:60000}); await page.waitForTimeout(opts.warm??2500); return {browser,page,logs}; }
+function assert(c,msg){ if(!c) throw new Error('ASSERT: '+msg); } const sleep=ms=>new Promise(r=>setTimeout(r,ms)); module.exports={open,assert,sleep,BASE};

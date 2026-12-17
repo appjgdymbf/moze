@@ -1,0 +1,2 @@
+const esbuild=require('esbuild'), fs=require('fs'), path=require('path'); const root=path.resolve(__dirname,'..'); const dist=path.join(root,'dist');
+(async()=>{ await esbuild.build({entryPoints:[path.join(root,'src/main.js')],bundle:true,format:'iife',outfile:path.join(dist,'main.js'),minify:false,target:'es2022',logLevel:'warning',loader:{'.js':'js'}}); fs.copyFileSync(path.join(root,'src/index.html'),path.join(dist,'index.html')); console.log('built main.js',fs.statSync(path.join(dist,'main.js')).size); })().catch(e=>{console.error(e);process.exit(1);});

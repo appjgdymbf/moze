@@ -1,0 +1,13 @@
+MOZE credits (v4 adds industrial textures shared with station-zero)
+==================================================================
+HDRI: Evening Road 01 (Pure Sky) — Poly Haven — CC0
+Models (Poly Haven, CC0): jacaranda_tree, boulder_01, rock_moss_set_01, dead_tree_trunk, tree_stump_01,
+  fern_02, shrub_03, wild_rooibos_bush, nettle_plant, grass_medium_01, modular_wooden_pier
+Ground texture: ambientCG Ground037 — CC0
+Industrial textures (copied from the earlier station-zero project's optimized set, all ambientCG CC0):
+  MetalWalkway001 (opening steel grating), DiamondPlate001 (checker plate), Metal038 (dark steel),
+  MetalPlates006 (plates), PaintedMetal001 (orange/rust paint), Concrete034 (concrete).
+Engine: Three.js r187 — MIT
+
+All scene/game code, steel bridge & radar platform, pavilion, stele, meadow blades, 3D ink spirit, particles,
+sword, insects, UI and synthesized audio were written for MOZE.

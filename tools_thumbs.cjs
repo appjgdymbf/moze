@@ -1,0 +1,7 @@
+const fs=require('fs'), path=require('path'), sharp=require('C:/Users/qzq11/.npm-global/node_modules/sharp');
+const models=['jacaranda_tree','island_tree_01','tree_small_02','quiver_tree_01','quiver_tree_02','pine_sapling_medium','fir_sapling_medium','dead_tree_trunk','tree_stump_01','boulder_01','rock_moss_set_01','rock_moss_set_02','fern_02','grass_medium_01','shrub_01','shrub_03','modular_wooden_pier','nettle_plant','othonna_cerarioides','wild_rooibos_bush'];
+async function get(url, t=12000){ const r=await fetch(url,{signal:AbortSignal.timeout(t)}); if(!r.ok) throw new Error('HTTP '+r.status); return Buffer.from(await r.arrayBuffer()); }
+(async()=>{ const dir=path.join(__dirname,'dev','thumbs'); fs.mkdirSync(dir,{recursive:true}); const comps=[]; const meta=[]; let i=0;
+ for(const id of models){ try{ const info=JSON.parse((await get('https://api.polyhaven.com/info/'+id)).toString()); let u=info.thumbnail_url.replace('width=256&height=256','width=360&height=300'); const b=await get(u); comps.push({input:b,left:(i%5)*360,top:Math.floor(i/5)*300}); console.log(i,id,'poly',info.polycount,'dims',(info.dimensions||[]).map(x=>Math.round(x/100)).join('x')); fs.writeFileSync(path.join(dir,id+'.webp'),b); i++; }catch(e){ console.log('ERR',id,e.message.slice(0,90)); } }
+ if(comps.length){ await sharp({create:{width:5*360,height:Math.ceil(i/5)*300,channels:3,background:'#222'}}).png().composite(comps).jpeg({quality:88}).toFile(path.join(__dirname,'dev','model_sheet.jpg')); console.log('sheet ok',i); } else console.log('no comps');
+})();

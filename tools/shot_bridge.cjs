@@ -1,0 +1,12 @@
+const {chromium}=require('C:/Users/qzq11/.npm-global/node_modules/playwright'); const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{ const b=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--ignore-gpu-blocklist','--enable-webgl','--use-angle=d3d11','--autoplay-policy=no-user-gesture-required']}); const p=await b.newPage({viewport:{width:1600,height:900}}); const logs=[]; p.on('pageerror',e=>logs.push('[pageerror] '+(e.stack||e.message).slice(0,1600))); p.on('console',m=>{ if(m.type()==='error') logs.push('[err] '+m.text().slice(0,400)); }); const t0=Date.now(); await p.goto('http://127.0.0.1:8793/?test=1',{waitUntil:'load',timeout:30000}); try{ await p.waitForFunction(()=>window.__moze&&window.__moze.S.ready,{timeout:90000}); }catch(e){ console.log('LOAD FAIL',logs.join('\n')); await b.close(); return; } console.log('ready',((Date.now()-t0)/1000).toFixed(1),'s'); await sleep(2600); const fps=async()=>await p.evaluate(()=>new Promise(res=>{let n=0;const t0=performance.now();function f(){n++;if(performance.now()-t0<1500) requestAnimationFrame(f); else res(+(n/((performance.now()-t0)/1000)).toFixed(1));} requestAnimationFrame(f);})); console.log('fps start',await fps()); await p.screenshot({path:'moze/dev/bridge_start.jpg',type:'jpeg',quality:92});
+ await p.evaluate(()=>{ document.getElementById('hud').style.opacity='0'; }); const tp=async(x,z,yaw,pitch,name)=>{ await p.evaluate(([x,z,yaw,pitch])=>{ const M=window.__moze,S=M.S,G=M.G; S.camHome.x=x;S.camHome.z=z; G.eyeY=M.surfaceY(x,z)+1.68; S.camHome.y=G.eyeY; G.lookYaw=yaw; G.lookPitch=pitch; G.speedCur=0; }, [x,z,yaw,pitch]); await sleep(1300); await p.screenshot({path:'moze/dev/'+name,type:'jpeg',quality:92}); };
+ // facing -z means yaw ~ 0.17 => lookYaw 0
+ await tp(9.8,9.3,0,-.04,'bridge_entry.jpg'); console.log('fps entry',await fps());
+ await tp(9.8,-3.2,0,.02,'bridge_deck.jpg'); console.log('fps deck',await fps());
+ await tp(9.8,-19.2,Math.PI-.17,.03,'bridge_platform.jpg'); 
+ await tp(9.8,-20.0,Math.PI-.17,.02,'bridge_back.jpg');
+ // wide side view of bridge from east shore
+ await tp(15.5,6.8,-.85,.06,'bridge_side.jpg');
+ console.log('canStand probes',JSON.stringify(await p.evaluate(()=>{ const M=window.__moze; return {deck:M.canStand(9.8,-4),outside:M.canStand(7.5,-4),platform:M.canStand(9.8,-20),tower:M.canStand(8.9,-23.25),ramp:M.canStand(9.8,5),land:M.canStand(0.72,9.65)}; })));
+ console.log('LOGS',logs.slice(0,6).join('\n')); await b.close(); })();

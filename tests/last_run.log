@@ -1,0 +1,58 @@
+
+=== test_explore.cjs ===
+  initial: {"mode":"explore","hp":3,"kills":0,"alive":0,"queue":0,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":0.72,"z":9.65,"y":3.44,"lookYaw":0,"lookPitch":0,"locked":false,"test":false,"sword":false,"time":2.22}
+  parallax yaw: 0.314 -0.309
+  walk W 0.65s: {"x0":0.72,"z0":9.65,"x1":0.85,"z1":7.82}
+  battle start: {"i":{"mode":"battle","hp":3,"kills":0,"alive":2,"queue":4,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":0.85,"z":7.82,"y":3.17,"lookYaw":-0.34,"lookPitch":0,"locked":true,"test":false,"sword":true,"time":5.08},"audio":true,"lockEl":"gl"}
+  pointer released: {"i":{"mode":"battle","hp":3,"kills":0,"alive":2,"queue":4,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":0.85,"z":7.82,"y":3.17,"lookYaw":-0.34,"lookPitch":0,"locked":false,"test":false,"sword":true,"time":5.61},"msg":true}
+  relocked: {"i":{"mode":"battle","hp":3,"kills":0,"alive":3,"queue":3,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":0.85,"z":7.82,"y":3.17,"lookYaw":-0.34,"lookPitch":0,"locked":true,"test":false,"sword":true,"time":6.2},"msg":false}
+  slash via real mouse: 0 -> 1 {"kills":0,"hp":3}
+PASS
+
+=== test_move.cjs ===
+  walk: 1.74m {"x":0.43,"z":7.93}
+  sprint: 2.96m
+  shoreline stop: {"x":-0.62,"z":3.41,"canStand":true}
+  dash cooldown remaining: 0.55
+  dash: 2.50m
+  ult: {"ult":1,"i":{"kills":1,"alive":2,"meter":17,"hp":3}}
+PASS
+
+=== test_world.cjs ===
+  world: {"pav":{"x":19,"z":13.2},"stele":{"x":-15.2,"z":9.356178322162208},"lanes":4,"colliders":18,"probes":{"westGrove":true,"east":true,"farBack":true,"pavCentre":false,"pavFront":true,"nearLake":false,"out":false},"blades":120000}
+  sprint east along the bank for 3.3s: {"x":16.21,"z":11.59,"mode":"explore"}
+PASS
+
+=== test_bridge.cjs ===
+  bridge probes: {"i":{"mode":"explore","hp":3,"kills":0,"alive":0,"queue":0,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":9.8,"z":8.6,"y":3.44,"lookYaw":-0.17,"lookPitch":0,"locked":false,"test":true,"sword":false,"time":3.01},"probes":{"ramp":true,"deck":true,"plat":true,"tower":false,"railL":false,"railR":false,"behind":false},"hp":1.25}
+  after 5s sprint: {"x":9.8,"z":-15.04,"y":2.93}
+  at the far platform: {"i":{"mode":"explore","hp":3,"kills":0,"alive":0,"queue":0,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":9.8,"z":-20.72,"y":2.93,"lookYaw":-0.17,"lookPitch":0,"locked":false,"test":true,"sword":false,"time":9.65},"stand":true}
+PASS
+
+=== test_parry.cjs ===
+  parry pressed at {"k":"dragon","st":"telegraph","stT":0.3,"tf":0.67,"hp":3,"par":false}
+  result: {"parried":true,"success":true,"hp":3,"kills":0,"bugs":[{"k":"dragon","st":"stunned","stT":0.02,"tf":0.67,"hp":1,"par":false},{"k":"mayfly","st":"hover","stT":2.54,"tf":0.53,"hp":1,"par":false},{"k":"dragon","st":"hover","stT":2.15,"tf":0.64,"hp":3,"par":false},{"k":"mayfly","st":"hover","stT":1.54,"tf":0.55,"hp":1,"par":false}]}
+PASS
+
+=== test_win.cjs ===
+  wave 0 {"kills":0,"hp":3}
+  kills 3 hp 3 meter 78 ults 0
+  kills 6 hp 3 meter 34 ults 1
+  wave 1 {"kills":6,"hp":3}
+  kills 10 hp 3 meter 14 ults 2
+  wave 2 {"kills":12,"hp":3}
+  kills 13 hp 3 meter 98 ults 2
+  kills 16 hp 3 meter 22 ults 3
+  calm: {"mode":"calm","hp":3,"kills":18,"alive":0,"queue":0,"wave":2,"meter":90,"combo":1,"bestCombo":7,"x":0.72,"z":9.65,"y":3.44,"lookYaw":-0.22,"lookPitch":0.52,"locked":false,"test":true,"sword":false,"time":28.09}
+  title: 湖 静 | stats: 斩妖 18  ·  最高连斩 ×7  ·  用时 25.8s  ·  2272 分
+  back: {"mode":"explore","hp":3,"kills":0,"alive":0,"queue":0,"wave":0,"meter":0,"combo":0,"bestCombo":7,"x":0.72,"z":9.65,"y":3.44,"lookYaw":-0.22,"lookPitch":0.52,"locked":false,"test":true,"sword":false,"time":31.7}
+  second battle: {"mode":"battle","hp":3,"kills":0,"alive":1,"queue":5,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":0.72,"z":9.65,"y":3.44,"lookYaw":-0.22,"lookPitch":0.16,"locked":false,"test":true,"sword":true,"time":32.22}
+PASS
+
+=== test_lose.cjs ===
+  calm after idle: {"mode":"calm","hp":0,"kills":0,"alive":0,"queue":0,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":0.72,"z":9.65,"y":3.44,"lookYaw":0,"lookPitch":0,"locked":false,"test":true,"sword":false,"time":14.63} title 息 散
+  minHp 0
+  back: {"mode":"explore","hp":3,"kills":0,"alive":0,"queue":0,"wave":0,"meter":0,"combo":0,"bestCombo":0,"x":0.72,"z":9.65,"y":3.44,"lookYaw":0,"lookPitch":0,"locked":false,"test":true,"sword":false,"time":18.34}
+PASS
+
+ALL TESTS PASSED
